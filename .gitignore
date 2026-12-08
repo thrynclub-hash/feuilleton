@@ -45,3 +45,8 @@ next-env.d.ts
 __pycache__/
 *.pyc
 /amostra/
+
+# pilotos locais (vídeos gerados por código, grandes demais para o repo)
+/pilotos-biblia/*.mp4
+/pilotos-biblia/_audio/
+/pilotos-biblia/_*.png

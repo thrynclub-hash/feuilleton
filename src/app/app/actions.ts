@@ -68,7 +68,30 @@ export async function criarProjeto(_: ActionState, fd: FormData): Promise<Action
     tier: d.tier, engine, aspect: d.aspect, duration_s: d.duration_s, voice: d.voice,
   }).select("id").single();
   if (error || !data) return { erro: "Não foi possível criar o projeto." };
+  await enviarReferencias(supabase, u.user.id, data.id, fd);
   redirect(`/app/projetos/${data.id}?gerar=roteiro`);
+}
+
+const REFS_MAX = 3;
+const REF_BYTES = 6 * 1024 * 1024;
+const REF_MIMES = ["image/jpeg", "image/png", "image/webp"];
+
+/** Prints do produto/personagem que o cliente manda: guardados no bucket 'media', na pasta dele. */
+async function enviarReferencias(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, projectId: string, fd: FormData) {
+  const arquivos = fd.getAll("refs").filter((f): f is File => typeof f === "object" && f !== null && "arrayBuffer" in f && (f as File).size > 0);
+  if (!arquivos.length) return;
+  const refs: { path: string; mime: string }[] = [];
+  for (const [i, f] of arquivos.slice(0, REFS_MAX).entries()) {
+    if (f.size > REF_BYTES || !REF_MIMES.includes(f.type)) continue;
+    const ext = f.type === "image/png" ? "png" : f.type === "image/webp" ? "webp" : "jpg";
+    const path = `${userId}/refs/${projectId}/${i + 1}.${ext}`;
+    const { error } = await supabase.storage.from("media").upload(path, f, { contentType: f.type, upsert: true });
+    if (!error) refs.push({ path, mime: f.type });
+  }
+  if (refs.length) {
+    const { data: cur } = await supabase.from("projects").select("meta").eq("id", projectId).maybeSingle();
+    await supabase.from("projects").update({ meta: { ...(cur?.meta ?? {}), referencias: refs } }).eq("id", projectId);
+  }
 }
 
 const SceneIn = z.object({

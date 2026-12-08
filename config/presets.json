@@ -3,6 +3,7 @@
   "presets": {
     "virada_de_vida": {
       "label": "Virada de vida (viral)",
+      "objetivo": "canal",
       "descricao": "POV “você”: da rotina que sufoca à liberdade silenciosa. Gancho de mistério nos primeiros 30 s.",
       "estilo_padrao": "lofi_webcomic",
       "tier_sugerido": "vivo",
@@ -26,6 +27,7 @@
     },
     "caderno_signos": {
       "label": "Caderno dos Signos",
+      "objetivo": "canal",
       "descricao": "Um signo vive uma situação do dia a dia com humor e identificação. Astrologia como entretenimento.",
       "estilo_padrao": "ilustrado_quente",
       "tier_sugerido": "narrado",
@@ -47,6 +49,7 @@
     },
     "dia_a_dia": {
       "label": "Dia 1, dia 2… (desafio)",
+      "objetivo": "canal",
       "descricao": "Jornada contada em marcos de tempo, ritmo rápido, final com pergunta.",
       "estilo_padrao": "palito_explainer",
       "tier_sugerido": "vivo",
@@ -67,9 +70,10 @@
     },
     "serie_curta": {
       "label": "Série curta (Shorts) com “Continua…”",
+      "objetivo": "novelinha",
       "descricao": "Episódio vertical de 30–90 s: gancho em 4 s, diálogo curto, reação, objeto misterioso e “Continua…”.",
       "estilo_padrao": "palito_expressivo",
-      "tier_sugerido": "destaques",
+      "tier_sugerido": "vivo",
       "formato_padrao": "9:16",
       "duracao_padrao_s": 45,
       "atos": [
@@ -85,13 +89,37 @@
       ],
       "exemplo_tema": "Ele tinha só R$ 5 e recebeu um envelope dourado de um desconhecido."
     },
-    "negocio": {
-      "label": "Divulgação de negócio (história)",
-      "descricao": "Conflito pessoal, virada com o produto, demonstração e prova social, em clima de animação 3D.",
-      "estilo_padrao": "animacao_3d",
-      "tier_sugerido": "filme",
+    "novelinha_3atos": {
+      "label": "Novelinha fechada (drama curto)",
+      "objetivo": "novelinha",
+      "descricao": "Drama de 60–180 s em 9:16 com a fórmula que os virais usam: humilham o sonho, ele duvida, alguém exige prova, ele vira o jogo.",
+      "estilo_padrao": "palito_expressivo",
+      "tier_sugerido": "vivo",
       "formato_padrao": "9:16",
       "duracao_padrao_s": 90,
+      "atos": [
+        { "id": "humilhacao", "nome": "Humilhação", "proporcao": 0.2, "clima": "dor", "objetivo": "Alguém debocha do sonho do protagonista, com fala curta e cortante. O primeiro plano já mostra o conflito, sem contexto antes." },
+        { "id": "duvida", "nome": "Dúvida", "proporcao": 0.25, "clima": "correria", "objetivo": "Ele sozinho, pensando: 'será que um dia eu vou conseguir?'. Closes de rosto, silêncio curto, o objeto que representa o sonho." },
+        { "id": "prova", "nome": "Prova", "proporcao": 0.3, "clima": "virada", "objetivo": "Alguém exige prova ou aparece a primeira chance real. Ação concreta, sem discurso. Um objeto muda tudo." },
+        { "id": "resultado", "nome": "Resultado", "proporcao": 0.25, "clima": "recompensa", "objetivo": "A virada em três imagens rápidas e uma tríade falada ('mais X, mais Y, mais Z'). Fecha com pergunta ou 'Continua…'." }
+      ],
+      "regras": [
+        "O gancho é visual e cabe em 1,5 s: close de reação, objeto ou fala de deboche.",
+        "Nada de explicar a situação antes do conflito: comece no meio da cena.",
+        "Diálogos de até 12 palavras, plano e contraplano.",
+        "Emoção exagerada de propósito: olhos grandes, boca aberta, sobrancelha.",
+        "Nada de promessa de dinheiro fácil: o resultado é esforço, não sorte."
+      ],
+      "exemplo_tema": "Ele vendia açaí na praia e o chefe da empresa onde trabalhava riu do sonho dele."
+    },
+    "negocio": {
+      "label": "Divulgação de negócio (história)",
+      "objetivo": "produto",
+      "descricao": "Conflito pessoal, virada com o produto, demonstração e prova social, em clima de animação 3D.",
+      "estilo_padrao": "animacao_3d",
+      "tier_sugerido": "destaques",
+      "formato_padrao": "9:16",
+      "duracao_padrao_s": 60,
       "atos": [
         { "id": "conflito", "nome": "Conflito", "proporcao": 0.25, "clima": "dor", "objetivo": "Alguém duvida do sonho do protagonista (diálogo)." },
         { "id": "produto", "nome": "Produto", "proporcao": 0.25, "clima": "correria", "objetivo": "O produto entra na história de forma natural (celular, balcão, uso real)." },
@@ -101,7 +129,10 @@
       "regras": [
         "Use apenas o nome e os dados do negócio informados pelo usuário.",
         "Números de resultado só se forem reais; senão, deixe claro que é encenação.",
-        "Diálogos curtos e naturais, plano e contraplano."
+        "Diálogos curtos e naturais, plano e contraplano.",
+        "Em anúncio de 30–60 s, abra com a claim do produto no primeiro plano (ex.: o que ele é e o que entrega) e só depois conte a história.",
+        "Mostre o produto em uso em close pelo menos duas vezes: é o que vende.",
+        "Termine com uma ação clara (endereço, WhatsApp, 'chama no direct'), sem promessa de resultado."
       ],
       "exemplo_tema": "Açaí da Praia: o vendedor que ninguém levava a sério."
     }

@@ -87,9 +87,9 @@ o cliente paga **no mínimo R$ 106,47** (pacote mais barato por crédito).
 
 | Pacote | Créditos | Preço | | Plano mensal | Créditos | Preço |
 |---|---|---|---|---|---|---|
-| Teste | 300 | R$ 29,90 | | Criador | 1.100 | R$ 97 |
-| Criador | 1.200 | R$ 109 | | Pro | 3.500 | R$ 297 |
-| Estúdio | 4.000 | R$ 339 | | Estúdio | 12.400 | R$ 997 |
+| Teste | 300 | R$ 29,90 | | Criador | 1.000 | R$ 89 |
+| Criador | 1.200 | R$ 109 | | Pro | 3.000 | R$ 249 |
+| Estúdio | 4.000 | R$ 339 | | Estúdio | 8.000 | R$ 649 |
 | Produtora | 15.000 | R$ 1.199 | | | | |
 
 Bônus de cadastro: 50 créditos. Margem mínima em qualquer item: **3,2×**.

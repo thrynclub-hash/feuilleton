@@ -5,6 +5,8 @@ import presetsJson from "../../config/presets.json";
 
 export type TierId = "narrado" | "vivo" | "destaques" | "filme";
 export type Formato = "16:9" | "9:16";
+export type FamiliaVisual = "cartoon" | "2d" | "3d";
+export type Objetivo = "novelinha" | "produto" | "canal";
 
 export interface Unidade { label: string; usd: number; creditos: number; por: string; fonte: string; conta: string }
 export interface Motor {
@@ -28,13 +30,13 @@ export interface Pricing {
   limites: { max_creditos_por_job: number; jobs_simultaneos: number; jobs_por_hora: number; regeneracoes_por_hora: number; max_personagens: number };
 }
 export interface Estilo {
-  label: string; referencia: string; segundos_por_imagem: number; formato_padrao: Formato;
+  label: string; familia: FamiliaVisual; referencia: string; segundos_por_imagem: number; formato_padrao: Formato;
   legenda: { modo: string; max_palavras: number; maiusculas: boolean };
   voz_padrao: string; velocidade_voz: string; musica: string; prompt_estilo: string; personagem_padrao: string; camera: string[];
 }
 export interface Ato { id: string; nome: string; proporcao: number; clima: string; objetivo: string }
 export interface Preset {
-  label: string; descricao: string; estilo_padrao: string; tier_sugerido: TierId; formato_padrao: Formato;
+  label: string; objetivo: Objetivo; descricao: string; estilo_padrao: string; tier_sugerido: TierId; formato_padrao: Formato;
   duracao_padrao_s: number; atos: Ato[]; regras: string[]; exemplo_tema: string;
 }
 
@@ -43,6 +45,20 @@ export const ESTILOS = (stylesJson as unknown as { estilos: Record<string, Estil
 export const CLIMAS = (stylesJson as unknown as { climas: Record<string, { luz: string; grade: string }> }).climas;
 export const PRESETS = (presetsJson as unknown as { presets: Record<string, Preset> }).presets;
 export const TIER_IDS: TierId[] = ["narrado", "vivo", "destaques", "filme"];
+
+/** Primeira decisão do cliente: para que serve o vídeo. Define as fórmulas sugeridas. */
+export const OBJETIVOS: { id: Objetivo; label: string; descricao: string }[] = [
+  { id: "novelinha", label: "Novelinha para monetizar", descricao: "Drama curto em 9:16 com gancho, conflito e continuação. Feito para views e série." },
+  { id: "produto", label: "Divulgar meu produto", descricao: "Anúncio em forma de história: o produto entra na cena e vende sem parecer anúncio." },
+  { id: "canal", label: "Canal de histórias", descricao: "Episódios longos de 10–30 min para YouTube, com atos e narração." },
+];
+
+/** Famílias visuais: o cliente escolhe o "acabamento", nós escolhemos o que funciona em cada uma. */
+export const FAMILIAS: { id: FamiliaVisual; label: string; descricao: string }[] = [
+  { id: "cartoon", label: "Cartoon", descricao: "Traço expressivo, closes de reação, cortes rápidos. O mais barato que ainda parece animação." },
+  { id: "2d", label: "2D", descricao: "Ilustração pintada ou webcomic, com movimento de câmera e luz por ato." },
+  { id: "3d", label: "3D", descricao: "Cara de longa de animação, com diálogos e câmera de cinema." },
+];
 
 export const ALL_PRODUCTS: (Produto & { tipo: "pacote" | "plano" })[] = [
   ...PRICING.pacotes.map((p) => ({ ...p, tipo: "pacote" as const })),

@@ -6,14 +6,21 @@ import json, math, re, subprocess, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from . import economico, estilos, lofi, placeholder, voz
+from . import economico, estilos, lofi, placeholder, sfx, voz
 
 FPS = 25
 AR = 48000
 SIZES = {'16:9': (1280, 720), '9:16': (720, 1280), '1:1': (1080, 1080)}
-GAP = 0.28           # respiro entre planos
-ACT_GAP = 0.75       # respiro maior na troca de ato
+GAP = 0.28           # respiro entre planos (16:9, ritmo de YouTube)
+ACT_GAP = 0.75       # respiro maior na troca de ato (16:9)
+# 9:16 tem outra gramática: cortes mais secos e resposta mais curta entre planos.
+GAP_POR_FORMATO = {'16:9': GAP, '9:16': 0.14, '1:1': 0.2}
+ACT_GAP_POR_FORMATO = {'16:9': ACT_GAP, '9:16': 0.42, '1:1': 0.55}
+BPM_PADRAO = 78.0
 DISSOLVE = 0.5
+# truque de edição: um punch-in curto no primeiro plano da virada (o "tapa" das referências)
+PUNCH_S = 0.17
+PUNCH_ATO = {'virada': 0.11, 'recompensa': 0.05}
 
 # ------------------------------------------------------------------ áudio
 def decode_audio(ff, path, start=None, dur=None):
@@ -46,6 +53,28 @@ def vignette(w, h, amount=0.35):
     y, x = np.ogrid[-1:1:complex(0, h), -1:1:complex(0, w)]
     v = 1 - amount * np.clip((x ** 2 + y ** 2) / 2, 0, 1) ** 1.2
     return v.astype(np.float32)[..., None]
+
+def punch(frame, k):
+    """Punch-in de 3 a 4 quadros: o plano "entra" um pouco e volta. k em 0..1."""
+    if k <= 0: return frame
+    w, h = frame.size; s = 1 + 0.10 * k
+    nw, nh = int(round(w * s)) + 2, int(round(h * s)) + 2
+    big = frame.resize((nw, nh), Image.Resampling.BILINEAR)
+    l, t = (nw - w) // 2, (nh - h) // 2
+    return big.crop((l, t, l + w, t + h))
+
+def beat_grid(fmt, bpm=BPM_PADRAO):
+    """Duração de plano que cai na grade musical: 1/2 tempo no vertical, 1 tempo no horizontal."""
+    beat = 60.0 / max(20.0, float(bpm or BPM_PADRAO))
+    return beat / 2 if fmt == '9:16' else beat
+
+def snap_dur(dur, speech, gap, grid):
+    """Arredonda o plano para a grade, mas só se não apertar a fala e a diferença for pequena."""
+    if grid <= 0: return dur
+    alvo = round(dur / grid) * grid
+    if alvo < speech + gap * 0.6 or alvo < 1.4: return dur
+    return alvo if abs(alvo - dur) <= 0.4 else dur
+
 
 class Effects:
     """Efeitos procedurais do 'Narrado Vivo' (sem IA, custo zero). Determinísticos pela semente."""
@@ -177,14 +206,21 @@ def _shot_words(text, boundaries, offset, dur):
         words = economico.estimate_words(text, dur)
     return [{'word': w['word'], 'start': round(w['start'] + offset, 3), 'end': round(w['end'] + offset, 3)} for w in words]
 
+def filter_path(p):
+    """Caminho para dentro de um filtro do FFmpeg: barras normais e ':' escapado (Windows: C\\:/...)."""
+    return Path(p).as_posix().replace(':', r'\:')
+
 def plan_timeline(project, folder, ff, espeak_fn=None, log=print):
     """Gera/reaproveita as falas e calcula os tempos de cada plano. Retorna (shots, voz_track, palavras, info)."""
     tier = project.get('tier', 'narrado'); shots = project['shots']; vcfg = project.get('voice') or {}
+    fmt = project.get('format', '16:9')
+    gap = GAP_POR_FORMATO.get(fmt, GAP); act_gap = ACT_GAP_POR_FORMATO.get(fmt, ACT_GAP)
+    grid = beat_grid(fmt, (project.get('music') or {}).get('bpm', BPM_PADRAO))
     provider = vcfg.get('provider') or voz.best_free_provider()[0]; voice = vcfg.get('voice'); rate = vcfg.get('rate', '-6%')
     speaker_voices = project.get('speaker_voices') or {}
     cache = Path(folder) / 'vozes'; t = 0.4; track = []; words = []; used = set(); fallbacks = []
     for i, sh in enumerate(shots):
-        if i and shots[i - 1]['act'] != sh['act']: t += ACT_GAP - GAP
+        if i and shots[i - 1]['act'] != sh['act']: t += act_gap - gap
         clip = (folder / sh['media']['clip']) if sh['media'].get('clip') else None
         sh['source'] = 'clipe' if clip and clip.is_file() and tier in ('destaques', 'filme') else 'imagem'
         info = probe(ff, clip) if sh['source'] == 'clipe' else None
@@ -207,7 +243,8 @@ def plan_timeline(project, folder, ff, espeak_fn=None, log=print):
             if use_clip_audio:
                 audio = decode_audio(ff, clip, dur=dur); words += _shot_words(sh['text'], None, t + 0.15, max(0.5, dur - 0.4))
         else:
-            dur = max(1.6, speech + GAP)
+            dur = snap_dur(max(1.6, speech + gap), speech, gap, grid)
+
         if audio is not None and sh['source'] == 'clipe' and not use_clip_audio and info['has_audio']:
             amb = decode_audio(ff, clip, dur=dur) * 0.35; n = max(len(audio), len(amb))
             audio = np.pad(audio, (0, n - len(audio))) + np.pad(amb, (0, n - len(amb)))
@@ -230,6 +267,17 @@ def render_project(project, folder, ff, out_name='video.mp4', espeak_fn=None, lo
     log('Narração e tempos dos planos…')
     shots, voice, words, vinfo = plan_timeline(project, folder, ff, espeak_fn, log)
     total = len(voice) / AR
+    # efeitos sonoros originais, posicionados pelos cortes e pelas palavras de dinheiro
+    fxc = project.get('sfx') or {}
+    cues = []
+    if fxc.get('mode', 'auto') != 'off' and total > 0.5:
+        try:
+            cues = sfx.cue_sheet(shots, words, total, bpm=float(fxc.get('bpm', BPM_PADRAO)))
+            fx = sfx.build(shots, words, total, bpm=float(fxc.get('bpm', BPM_PADRAO)),
+                           volume=float(fxc.get('volume', 0.8)), cues=cues)
+            n = min(len(fx), len(voice)); voice[:n] += fx[:n]
+        except Exception as e:  # efeito é enfeite: nunca derruba a produção do vídeo
+            log(f'efeitos sonoros ignorados ({e})')
     voice_wav = folder / 'voz.wav'; write_wav(voice_wav, voice)
     # legendas
     cap = project.get('captions', {}) or {}
@@ -241,7 +289,8 @@ def render_project(project, folder, ff, out_name='video.mp4', espeak_fn=None, lo
     mus = project.get('music', {}) or {}; music_path = None
     if mus.get('mode', 'lofi') == 'lofi':
         changes = [sh['start'] for i, sh in enumerate(shots) if i and shots[i - 1]['act'] != sh['act'] and sh['act'] in ('virada', 'recompensa')]
-        music_path = folder / 'trilha-lofi.wav'; lofi.generate(total, music_path, act_changes=changes, seed=int(mus.get('seed', 7)))
+        music_path = folder / 'trilha-lofi.wav'
+        lofi.generate(total, music_path, bpm=int(mus.get('bpm', BPM_PADRAO)), act_changes=changes, seed=int(mus.get('seed', 7)))
     elif mus.get('mode') == 'arquivo' and mus.get('file') and (folder / mus['file']).is_file():
         music_path = folder / mus['file']
     mixed = economico.mix_audio(ff, voice_wav, music_path, folder / 'audio-final.wav', total, float(mus.get('volume', 0.22)))
@@ -268,9 +317,11 @@ def render_project(project, folder, ff, out_name='video.mp4', espeak_fn=None, lo
                 open_src[i] = StillSource(p, w, h, z, sh['motion'], sh['act'], sh.get('effects') or [], seed=sh['n'])
         return open_src[i]
     vig = vignette(w, h, 0.28)
+    punch_idx = {i for i, s in enumerate(shots)
+                 if s.get('act') in PUNCH_ATO and (i == 0 or shots[i - 1].get('act') != s.get('act'))}
     err = (folder / 'ffmpeg.log').open('w'); out = folder / out_name
     cmd = [ff, '-y', '-hide_banner', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(FPS), '-i', '-', '-i', str(mixed),
-           '-vf', f"subtitles='{ass.as_posix()}'", '-map', '0:v', '-map', '1:a', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '5M', '-bufsize', '10M',
+           '-vf', f"subtitles='{filter_path(ass)}'", '-map', '0:v', '-map', '1:a', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '5M', '-bufsize', '10M',
            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=err)
     log('Renderizando quadros…'); nframes = math.ceil(total * FPS); cur = 0
@@ -291,6 +342,10 @@ def render_project(project, folder, ff, out_name='video.mp4', espeak_fn=None, lo
                 frame = Image.blend(get(cur - 1).frame(t - prev['start'], prev['duration'], n), frame, max(0.0, min(1.0, a)))
             if sh['source'] == 'imagem':
                 frame = Image.fromarray((np.asarray(frame, np.float32) * vig).astype(np.uint8))
+            if cur in punch_idx:
+                local = t - sh['start']
+                if 0 <= local < PUNCH_S:
+                    frame = punch(frame, PUNCH_ATO[sh['act']] * (1 - local / PUNCH_S))
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close(); proc.wait(timeout=1800); err.close()
@@ -300,6 +355,7 @@ def render_project(project, folder, ff, out_name='video.mp4', espeak_fn=None, lo
     meta = {'estilo': tier, 'formato': fmt, 'tamanho': [w, h], 'duracao_s': round(total, 2), 'planos': len(shots),
             'planos_com_clipe': sum(1 for s in shots if s['source'] == 'clipe'), 'planos_provisorios': sum(1 for s in shots if s.get('placeholder')),
             'voz': vinfo, 'legendas': {'modo': cap.get('mode', 'destaque'), **safe}, 'musica': 'lofi gerada por código' if mus.get('mode', 'lofi') == 'lofi' else mus.get('mode'),
+            'efeitos_sonoros': len(cues), 'grade_de_corte_s': round(beat_grid(fmt, (project.get('music') or {}).get('bpm', BPM_PADRAO)), 3),
             'loudness_lufs': economico.loudness(ff, mixed), 'render_s': round(elapsed, 1), 'render_s_por_s_video': round(elapsed / max(1, total), 3)}
     (folder / 'render.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
     (folder / 'planos.json').write_text(json.dumps(shots, ensure_ascii=False, indent=2), encoding='utf-8')

@@ -59,6 +59,16 @@ class Job:
         self.db.upload(path, buf.getvalue(), 'image/jpeg')
         return buf.getvalue()
 
+    def user_refs(self):
+        """Prints enviados pelo cliente (produto, cardápio, fachada, personagem)."""
+        out = []
+        for r in (self.project.get('meta') or {}).get('referencias') or []:
+            try:
+                out.append((self.cache_get(r['path']), r.get('mime') or 'image/jpeg'))
+            except Exception:
+                pass
+        return out[:3]
+
     def refs_for(self, cena):
         chars = self.project.get('characters') or []
         names = {cena.get('personagem')} if cena.get('personagem') else set()
@@ -67,6 +77,9 @@ class Job:
         for c in chosen[:2]:
             if c.get('imagem'):
                 out.append((self.cache_get(c['imagem']), 'image/jpeg'))
+        # produto: as fotos do cliente valem em todas as cenas; nos outros, só abrem o vídeo
+        if self.project.get('preset') == 'negocio' or cena.get('n') == 1:
+            out += self.user_refs()
         return out, chosen
 
     _cache = None
@@ -164,7 +177,8 @@ class Job:
         eng = {'tier': p['tier'], 'format': p['aspect'], 'shots': shots,
                'voice': {'provider': provider, 'voice': p.get('voice') or est['voz_padrao'], 'rate': est['velocidade_voz']},
                'captions': {'mode': est['legenda']['modo'], 'max_words': est['legenda']['max_palavras'], 'upper': est['legenda']['maiusculas']},
-               'music': {'mode': 'lofi', 'volume': 0.14 if est['musica'].endswith('baixa') else 0.22, 'seed': zlib.crc32(str(p['id']).encode()) % 1000}}
+               'music': {'mode': 'lofi', 'bpm': 78, 'volume': 0.14 if est['musica'].endswith('baixa') else 0.22, 'seed': zlib.crc32(str(p['id']).encode()) % 1000},
+               'sfx': {'mode': 'auto', 'bpm': 78, 'volume': 0.8}}
         self.beat(lo + 3, 'Narração, legendas e montagem')
         out, meta = montagem.render_project(eng, folder, self.s.ffmpeg, out_name='video.mp4', log=lambda m: self.beat(lo + 6, m))
         units = math.ceil(meta['duracao_s'] / 60 * tier['render_fator'])

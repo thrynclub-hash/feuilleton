@@ -223,23 +223,23 @@
   "planos": [
     {
       "codigo": "plano_criador",
-      "nome": "Criador mensal",
-      "creditos": 1100,
-      "preco_brl": 97.0,
+      "nome": "Criador",
+      "creditos": 1000,
+      "preco_brl": 89.0,
       "destaque": false
     },
     {
       "codigo": "plano_pro",
-      "nome": "Pro mensal",
-      "creditos": 3500,
-      "preco_brl": 297.0,
+      "nome": "Pro",
+      "creditos": 3000,
+      "preco_brl": 249.0,
       "destaque": true
     },
     {
       "codigo": "plano_estudio",
-      "nome": "Estúdio mensal",
-      "creditos": 12400,
-      "preco_brl": 997.0,
+      "nome": "Estúdio",
+      "creditos": 8000,
+      "preco_brl": 649.0,
       "destaque": false
     }
   ],

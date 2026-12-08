@@ -1,46 +1,68 @@
 import Image from "next/image";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { HeroDemo } from "@/components/landing/hero-demo";
-import { Calculator } from "@/components/landing/calculator";
 import { Badge, ButtonLink, Card } from "@/components/ui";
-import { ESTILOS, PRESETS, PRICING, TIER_IDS } from "@/lib/catalog";
-import { estimate, formatBRL, maxCreditPriceBRL } from "@/lib/pricing";
+import { ESTILOS, FAMILIAS, OBJETIVOS, PRESETS, PRICING, TIER_IDS, type TierId } from "@/lib/catalog";
+import { estimate, formatBRL } from "@/lib/pricing";
+
+const STYLE_IMG: Record<string, string> = {
+  lofi_webcomic: "/landing/lofi-1.webp",
+  ilustrado_quente: "/landing/estilo-ilustrado-quente.webp",
+  palito_explainer: "/landing/estilo-palito-explainer.webp",
+  palito_expressivo: "/landing/estilo-palito-expressivo.webp",
+  animacao_3d: "/landing/estilo-animacao-3d.webp",
+};
 
 const STEPS = [
-  { n: "01", t: "Conte a ideia", d: "Um tema, um signo, um negócio ou só uma frase. Escolha a fórmula (virada de vida, signos, dia 1 dia 2, série curta) e o visual." },
-  { n: "02", t: "Receba o roteiro em atos", d: "Gancho nos primeiros segundos, atos com clima próprio, marcos de tempo e final com pergunta ou “Continua…”. Você edita tudo." },
-  { n: "03", t: "Personagens e cenas", d: "Bíblia de personagens com o mesmo rosto em todas as cenas, imagem nova a cada poucos segundos e, nos estilos animados, clipes de IA." },
-  { n: "04", t: "Vídeo pronto", d: "Narração natural, legenda palavra a palavra com dinheiro em verde e problema em vermelho, trilha original, MP4, miniatura e títulos." },
+  { n: "01", t: "Diga o que você quer", d: "Novelinha para monetizar, anúncio do seu produto ou episódio de canal. Cada caminho já vem com a fórmula que funciona." },
+  { n: "02", t: "Mande o material", d: "A ideia em uma frase, o nome do negócio, prints do produto ou do perfil. A IA usa as cores, a embalagem e o cenário reais." },
+  { n: "03", t: "Escolha o acabamento", d: "Cartoon, 2D ou 3D. A gente mostra o que cada um entrega — e o preço aparece antes de gerar, no seu plano." },
+  { n: "04", t: "Receba o vídeo pronto", d: "Roteiro em atos, personagem consistente, voz, legenda colorida, trilha original, efeitos e MP4 no formato escolhido." },
 ];
 
-const TIER_EXTRA: Record<string, string[]> = {
-  narrado: ["Ilustração nova a cada 4–7 s", "Zoom e pan contínuos", "Voz Antonio (Azure)", "Legenda colorida e trilha"],
-  vivo: ["Tudo do Narrado", "Chuva, poeira, brilho de tela, grão", "Cor muda a cada ato", "Nada fica parado"],
-  destaques: ["Tudo do Narrado Vivo", "Clipes de IA no gancho, nas viradas e no final", "Veo 3.1 Lite"],
-  filme: ["Toda cena animada por IA", "Falas com lip sync em português", "Veo 3.1 Fast (padrão), Seedance 2.5 ou Veo 3.1 (máximo)"],
+const TIER_EXTRA: Record<TierId, string[]> = {
+  narrado: ["Ilustração nova a cada 4–7 s", "Zoom e pan contínuos", "Voz natural e legenda colorida", "Trilha original + efeitos"],
+  vivo: ["Tudo do Narrado", "Chuva, poeira, brilho de tela, grão", "Cor muda a cada ato", "Cortes na batida da trilha"],
+  destaques: ["Tudo do Narrado Vivo", "Clipes de IA no gancho, na virada e no fim", "Movimento onde o olho vai", "Melhor custo por impacto"],
+  filme: ["Toda cena animada por IA", "Falas com lip sync em português", "Plano e contraplano", "O topo: parece longa de cinema"],
+};
+
+const PLANO_INFO: Record<string, { para: string; itens: string[] }> = {
+  plano_criador: {
+    para: "Para começar a postar toda semana",
+    itens: ["Todos os visuais, sem exceção", "9:16 e 16:9", "Roteiro, voz, legenda, trilha e efeitos", "Print do produto como referência"],
+  },
+  plano_pro: {
+    para: "Para quem publica quase todo dia",
+    itens: ["Tudo do Criador", "Espaço para Destaques animados", "Dois vídeos ao mesmo tempo", "Miniatura, título e descrição"],
+  },
+  plano_estudio: {
+    para: "Para agência, produtora ou canal grande",
+    itens: ["Tudo do Pro", "Espaço para o estilo Filme", "Prioridade na fila", "Uso comercial do material"],
+  },
 };
 
 const FAQ = [
-  { q: "Preciso ter chave de API ou conta em IA?", a: "Não. Tudo roda dentro do Feuilleton: roteiro, imagens, voz e vídeo. Você só compra créditos." },
-  { q: "Quanto custa um vídeo?", a: "Depende do estilo, do visual e da duração. A calculadora mostra antes; no app, o custo aparece antes de gerar e o que não for usado volta para o saldo." },
-  { q: "Os vídeos são meus? Posso monetizar?", a: "Sim. O roteiro, as imagens e o vídeo gerados para você são seus para publicar e monetizar. A trilha é original, gerada por código, sem direitos de terceiros." },
-  { q: "Qual a diferença entre os estilos?", a: "Narrado é ilustração com movimento de câmera. Narrado Vivo adiciona efeitos e cor por ato. Destaques Animados põe clipes de IA nos momentos-chave. Filme anima todas as cenas, com falas e lip sync." },
-  { q: "Que voz é usada?", a: "A voz neural Antonio (pt-BR), calma e natural, pelo serviço oficial da Microsoft Azure. No Filme, as falas dos personagens saem do próprio motor de vídeo, sincronizadas com a boca." },
-  { q: "Posso pagar com Pix?", a: "Sim. Pacotes avulsos com Pix ou cartão pelo Mercado Pago, e planos mensais no cartão. Os créditos entram assim que o pagamento é aprovado." },
-  { q: "E se a produção der erro?", a: "O sistema tenta de novo sozinho. Se não der, os créditos reservados e não usados voltam automaticamente para o seu saldo." },
+  { q: "Preciso ter chave de API ou conta em IA?", a: "Não. Tudo roda dentro do Feuilleton: roteiro, imagens, voz, trilha, efeitos e vídeo. Você paga a mensalidade e pronto." },
+  { q: "Preciso mandar print do meu produto?", a: "Ajuda muito. Você anexa fotos ou prints do produto, do cardápio ou do perfil, e a IA usa como referência de cor, embalagem e cenário — sem inventar a sua marca." },
+  { q: "Qual a diferença entre os acabamentos?", a: "Cartoon é traço expressivo com closes de reação, o mais barato que ainda parece animação. 2D é ilustração pintada ou webcomic, com câmera e luz por ato. 3D tem cara de longa, com diálogos e câmera de cinema." },
+  { q: "Posso escolher o estilo e a história?", a: "Sim. Você escolhe o objetivo, o acabamento e conta a história que quiser. A gente entrega as fórmulas e as referências; o roteiro é seu e você edita antes de produzir." },
+  { q: "Os vídeos são meus? Posso monetizar?", a: "Sim. O roteiro, as imagens e o vídeo gerados para você são seus para publicar e monetizar. A trilha e os efeitos são originais, gerados por código, sem direitos de terceiros." },
+  { q: "E se o vídeo não ficar bom?", a: "Você aprova o roteiro antes de gastar com produção. Se a produção der erro, o sistema tenta de novo e devolve o que não foi usado." },
+  { q: "Posso pagar com Pix?", a: "Sim. A mensalidade é no cartão e há pacote avulso no Pix para quem quer testar sem assinar." },
 ];
 
 export default function Home() {
-  const ref = (tier: (typeof TIER_IDS)[number], dur: number, engine?: string) =>
-    estimate({ tier, style: "lofi_webcomic", durationS: dur, engine }).credits;
-  const pmax = maxCreditPriceBRL();
-  const looks = [
-    { k: "lofi_webcomic", img: "/landing/lofi-1.webp", v: false },
-    { k: "ilustrado_quente", img: "/landing/estilo-ilustrado-quente.webp", v: false },
-    { k: "palito_explainer", img: "/landing/estilo-palito-explainer.webp", v: false },
-    { k: "palito_expressivo", img: "/landing/estilo-palito-expressivo.webp", v: true },
-    { k: "animacao_3d", img: "/landing/estilo-animacao-3d.webp", v: true },
-  ];
+  const creditsFor = (tier: TierId, style: string, engine?: string) =>
+    estimate({ tier, style, durationS: 60, engine }).credits;
+  const minutos = {
+    narrado: creditsFor("narrado", "lofi_webcomic"),
+    vivo: creditsFor("vivo", "lofi_webcomic"),
+    destaques: creditsFor("destaques", "lofi_webcomic", "veo31_lite_mudo"),
+    filme: creditsFor("filme", "animacao_3d", "veo31_lite"),
+  };
+  const videos = (creditos: number, porVideo: number) => Math.floor(creditos / porVideo);
+
   return (
     <>
       <SiteHeader />
@@ -50,29 +72,40 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(58,42,92,.55),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(255,91,58,.18),transparent_50%)]" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 md:grid-cols-2 md:pt-20">
             <div className="space-y-6">
-              <Badge tone="gold">Novo · sem chave de API, sem edição</Badge>
+              <Badge tone="gold">Sem chave de API · sem instalar nada · sem edição</Badge>
               <h1 className="font-serif text-4xl font-bold italic leading-[1.05] tracking-tight sm:text-6xl">
-                Seu canal de histórias, <span className="text-coral">do roteiro ao vídeo pronto.</span>
+                Sua história ou seu produto, <span className="text-coral">no estilo que você escolher.</span>
               </h1>
               <p className="max-w-xl text-lg text-paper/75">
-                Você diz o tema. O Feuilleton escreve em capítulos, cria os personagens, desenha cada cena, narra com voz natural,
-                legenda do jeito que prende e entrega o MP4 com miniatura e título.
+                Conta a ideia, manda print do produto e escolhe o acabamento: cartoon, 2D ou 3D. O Feuilleton escreve,
+                desenha, narra, legenda e monta o vídeo — novelinha para monetizar ou anúncio que não parece anúncio.
               </p>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href="/entrar?modo=cadastro" className="px-6 py-3 text-base">Criar meu primeiro vídeo</ButtonLink>
-                <ButtonLink href="#estilos" variant="outline" className="px-6 py-3 text-base">Ver os estilos</ButtonLink>
+                <ButtonLink href="#precos" variant="outline" className="px-6 py-3 text-base">Ver o plano</ButtonLink>
               </div>
-              <p className="text-sm text-paper/50">{PRICING.bonus_cadastro} créditos de boas-vindas. Pix ou cartão.</p>
+              <p className="text-sm text-paper/50">Um plano, sem cobrança por token. A primeira história é por nossa conta.</p>
             </div>
             <HeroDemo />
           </div>
         </section>
 
-        {/* FAIXA */}
-        <section className="border-y border-white/5 bg-ink-2/60">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 py-5 text-sm text-paper/60">
-            <span className="font-semibold text-paper/80">Feito para canais de</span>
-            {Object.values(PRESETS).map((p) => <span key={p.label}>{p.label}</span>)}
+        {/* PARA QUE SERVE */}
+        <section id="objetivo" className="border-y border-white/5 bg-ink-2/60">
+          <div className="mx-auto max-w-6xl px-5 py-16">
+            <h2 className="font-serif text-3xl font-bold italic sm:text-4xl">Primeiro: para que serve o vídeo?</h2>
+            <p className="mt-3 max-w-2xl text-paper/70">A mesma IA, três trabalhos diferentes. Você escolhe o destino; a fórmula vem pronta.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {OBJETIVOS.map((o) => (
+                <Card key={o.id}>
+                  <h3 className="font-semibold">{o.label}</h3>
+                  <p className="mt-2 text-sm text-paper/65">{o.descricao}</p>
+                  <p className="mt-3 text-xs text-paper/45">
+                    {Object.values(PRESETS).filter((p) => p.objetivo === o.id).map((p) => p.label).join(" · ")}
+                  </p>
+                </Card>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -91,52 +124,60 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ESTILOS (tiers) */}
+        {/* ACABAMENTOS */}
         <section id="estilos" className="bg-paper text-ink">
           <div className="mx-auto max-w-6xl px-5 py-20">
-            <h2 className="font-serif text-3xl font-bold italic sm:text-5xl">Do mais barato ao cinema</h2>
-            <p className="mt-3 max-w-2xl text-ink/70">Todos com roteiro, personagens, voz, legenda, trilha e miniatura. O que muda é quanto da tela se move.</p>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {TIER_IDS.map((t, i) => {
-                const tier = PRICING.tiers[t];
-                const c1 = ref(t, 60), c10 = ref(t, t === "filme" ? 600 : 600);
+            <h2 className="font-serif text-3xl font-bold italic sm:text-5xl">Cartoon, 2D ou 3D</h2>
+            <p className="mt-3 max-w-2xl text-ink/70">
+              Três acabamentos, todos com roteiro, personagem, voz, legenda, trilha e efeitos. O que muda é quanto da tela se move — e quanto isso custa.
+            </p>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {FAMILIAS.map((f) => {
+                const estilos = Object.entries(ESTILOS).filter(([, s]) => s.familia === f.id);
                 return (
-                  <div key={t} className={`flex flex-col rounded-3xl border p-6 ${i === 3 ? "border-ink bg-ink text-paper" : "border-ink/10 bg-white/60"}`}>
-                    <p className={`text-xs font-bold uppercase tracking-widest ${i === 3 ? "text-gold" : "text-coral"}`}>Nível {i + 1}</p>
-                    <h3 className="mt-1 font-serif text-2xl font-bold italic">{tier.label}</h3>
-                    <p className={`mt-2 text-sm ${i === 3 ? "text-paper/70" : "text-ink/70"}`}>{tier.resumo}</p>
-                    <ul className="mt-4 flex-1 space-y-1.5 text-sm">
-                      {TIER_EXTRA[t].map((x) => <li key={x} className="flex gap-2"><span className="text-coral">●</span>{x}</li>)}
-                    </ul>
-                    <div className={`mt-5 rounded-2xl p-3 text-sm ${i === 3 ? "bg-white/5" : "bg-ink/5"}`}>
-                      <p><b>{c1.toLocaleString("pt-BR")}</b> créditos / 1 min</p>
-                      <p><b>{c10.toLocaleString("pt-BR")}</b> créditos / 10 min</p>
-                      <p className={`mt-1 text-xs ${i === 3 ? "text-paper/50" : "text-ink/50"}`}>até {formatBRL(c10 * pmax)} por 10 min{t === "filme" ? " (Veo 3.1 Fast)" : ""}</p>
+                  <div key={f.id} className="flex flex-col rounded-3xl border border-ink/10 bg-white/60 p-5">
+                    <h3 className="font-serif text-2xl font-bold italic">{f.label}</h3>
+                    <p className="mt-1 text-sm text-ink/65">{f.descricao}</p>
+                    <div className="mt-4 space-y-3">
+                      {estilos.map(([k, s]) => (
+                        <figure key={k} className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+                          <div className={`relative ${s.formato_padrao === "9:16" ? "aspect-[4/5]" : "aspect-video"}`}>
+                            <Image src={STYLE_IMG[k]} alt={s.label} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
+                          </div>
+                          <figcaption className="p-3">
+                            <p className="text-sm font-semibold">{s.label}</p>
+                            <p className="text-xs text-ink/55">Cena nova a cada {String(s.segundos_por_imagem).replace(".", ",")} s · legenda {s.legenda.modo === "caixa" ? "em caixa" : s.legenda.modo === "palavra" ? "uma palavra por vez" : "palavra a palavra"}</p>
+                          </figcaption>
+                        </figure>
+                      ))}
                     </div>
                   </div>
                 );
               })}
             </div>
+            <p className="mt-8 max-w-3xl text-sm text-ink/60">
+              Dá para misturar: começar em 2D e animar só os momentos-chave com IA. O painel mostra o custo antes de gerar.
+            </p>
           </div>
         </section>
 
-        {/* GALERIA DE VISUAIS */}
+        {/* NÍVEIS */}
         <section className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="font-serif text-3xl font-bold italic sm:text-5xl">Escolha o visual do seu canal</h2>
-          <p className="mt-3 max-w-2xl text-paper/70">Cada visual tem ritmo, luz e legenda próprios, calibrados a partir do que funciona hoje em canais de história.</p>
-          <div className="mt-10 grid gap-5 md:grid-cols-6">
-            {looks.map((l, i) => {
-              const s = ESTILOS[l.k];
+          <h2 className="font-serif text-3xl font-bold italic sm:text-5xl">Quanto a tela se move</h2>
+          <p className="mt-3 max-w-2xl text-paper/70">Dentro de cada acabamento, você escolhe o nível. Todos usam o mesmo roteiro — muda a produção.</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {TIER_IDS.map((t, i) => {
+              const tier = PRICING.tiers[t];
               return (
-                <figure key={l.k} className={`group overflow-hidden rounded-3xl border border-white/10 bg-ink-2 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
-                  <div className={`relative overflow-hidden ${l.v ? "aspect-[4/5]" : "aspect-video"}`}>
-                    <Image src={l.img} alt={s.label} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-[2500ms] group-hover:scale-110" />
-                  </div>
-                  <figcaption className="space-y-1 p-4">
-                    <p className="font-semibold">{s.label}</p>
-                    <p className="text-sm text-paper/60">Imagem nova a cada {String(s.segundos_por_imagem).replace(".", ",")} s · {s.formato_padrao} · legenda {s.legenda.modo === "caixa" ? "em caixa" : s.legenda.modo === "palavra" ? "uma palavra por vez" : "palavra a palavra"}</p>
-                  </figcaption>
-                </figure>
+                <div key={t} className={`flex flex-col rounded-3xl border p-6 ${i === 3 ? "border-ink bg-ink text-paper" : "border-white/10 bg-ink-2/80"}`}>
+                  <p className={`text-xs font-bold uppercase tracking-widest ${i === 3 ? "text-gold" : "text-coral"}`}>Nível {i + 1}</p>
+                  <h3 className="mt-1 font-serif text-2xl font-bold italic">{tier.label}</h3>
+                  <p className={`mt-2 text-sm ${i === 3 ? "text-paper/70" : "text-paper/60"}`}>{tier.resumo}</p>
+                  <ul className="mt-4 flex-1 space-y-1.5 text-sm">
+                    {TIER_EXTRA[t].map((x) => <li key={x} className="flex gap-2"><span className="text-coral">●</span>{x}</li>)}
+                  </ul>
+                  <p className={`mt-5 text-xs ${i === 3 ? "text-gold" : "text-paper/50"}`}>{i === 3 ? "Consome mais do plano" : "Incluso no plano"}</p>
+                </div>
               );
             })}
           </div>
@@ -146,13 +187,15 @@ export default function Home() {
         <section className="border-y border-white/5 bg-ink-2/50">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2">
             <div>
-              <h2 className="font-serif text-3xl font-bold italic sm:text-4xl">Um capítulo, por dentro</h2>
-              <p className="mt-3 text-paper/70">A fórmula “Virada de vida” em 4 atos. A cor da imagem esfria na dor e esquenta depois da virada; a legenda pinta dinheiro de verde e problema de vermelho.</p>
+              <h2 className="font-serif text-3xl font-bold italic sm:text-4xl">Uma novelinha, por dentro</h2>
+              <p className="mt-3 text-paper/70">
+                A fórmula que os virais usam, em 4 atos. A cor esfria na dor e esquenta na virada; a legenda pinta dinheiro de verde e problema de vermelho.
+              </p>
               <ol className="mt-6 space-y-4 text-sm">
-                <li><Badge>Dor</Badge> <span className="ml-2">Seis e quarenta. O ônibus lotado e mais um <b className="text-alert">boleto</b> vencendo.</span></li>
-                <li><Badge>Correria</Badge> <span className="ml-2">Oito meses de madrugada, um plano que ninguém levou a sério.</span></li>
-                <li><Badge tone="coral">Virada</Badge> <span className="ml-2">O primeiro <b className="text-mint">cliente</b> pagou. Depois o segundo.</span></li>
-                <li><Badge tone="gold">Recompensa</Badge> <span className="ml-2">A <b className="text-mint">liberdade</b> que só você sabe que existe. E você, contaria?</span></li>
+                <li><Badge>Humilhação</Badge> <span className="ml-2">“Esquece esse sonho. Sonho não paga <b className="text-alert">conta</b>.”</span></li>
+                <li><Badge>Dúvida</Badge> <span className="ml-2">Sozinho no carro: “será que um dia eu vou conseguir?”</span></li>
+                <li><Badge tone="coral">Prova</Badge> <span className="ml-2">“Então me prova que isso dá certo.” E ele prova.</span></li>
+                <li><Badge tone="gold">Virada</Badge> <span className="ml-2">Mais <b className="text-mint">visibilidade</b>, mais <b className="text-mint">clientes</b>, mais <b className="text-mint">dinheiro</b>.</span></li>
               </ol>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -165,34 +208,47 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CALCULADORA + PREÇOS */}
+        {/* PREÇOS */}
         <section id="precos" className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="font-serif text-3xl font-bold italic sm:text-5xl">Preço claro, antes de gerar</h2>
-          <p className="mt-3 max-w-2xl text-paper/70">Você compra créditos e gasta por vídeo. Nada de mensalidade obrigatória, nada de chave de API.</p>
-          <div className="mt-10"><Calculator /></div>
-          <h3 className="mt-16 text-xl font-semibold">Pacotes avulsos (Pix ou cartão)</h3>
-          <div className="mt-5 grid gap-4 md:grid-cols-4">
-            {PRICING.pacotes.map((p) => (
-              <Card key={p.codigo} className={p.destaque ? "border-coral/60" : ""}>
-                {p.destaque && <Badge tone="coral">Mais escolhido</Badge>}
-                <p className="mt-2 font-semibold">{p.nome}</p>
-                <p className="font-serif text-3xl font-bold italic">{formatBRL(p.preco_brl)}</p>
-                <p className="text-sm text-paper/60">{p.creditos.toLocaleString("pt-BR")} créditos</p>
-                <ButtonLink href="/entrar?modo=cadastro" variant={p.destaque ? "primary" : "outline"} className="mt-4 w-full">Comprar</ButtonLink>
-              </Card>
-            ))}
+          <h2 className="font-serif text-3xl font-bold italic sm:text-5xl">Um plano, sem token e sem surpresa</h2>
+          <p className="mt-3 max-w-2xl text-paper/70">
+            Sem pagar por token, por imagem ou por segundo. Você assina, produz e o painel mostra quanto do plano o vídeo vai usar antes de gerar.
+          </p>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {PRICING.planos.map((p) => {
+              const info = PLANO_INFO[p.codigo];
+              const n = videos(p.creditos, minutos.narrado);
+              const nv = videos(p.creditos, minutos.vivo);
+              const nd = videos(p.creditos, minutos.destaques);
+              const nf = videos(p.creditos, minutos.filme);
+              return (
+                <div key={p.codigo} className={`flex flex-col rounded-3xl border p-6 ${p.destaque ? "border-gold/60 bg-ink-2" : "border-white/10 bg-ink-2/70"}`}>
+                  {p.destaque && <Badge tone="gold">Mais escolhido</Badge>}
+                  <h3 className="mt-2 font-serif text-2xl font-bold italic">{p.nome}</h3>
+                  <p className="text-sm text-paper/60">{info?.para}</p>
+                  <p className="mt-5 font-serif text-4xl font-bold italic">
+                    {formatBRL(p.preco_brl)}<span className="text-base font-normal not-italic text-paper/50">/mês</span>
+                  </p>
+                  <p className="mt-1 text-sm text-paper/70">
+                    <b>≈{n} vídeos</b> de 1 min no Narrado
+                  </p>
+                  <p className="text-xs text-paper/45">
+                    ≈{nv} no Narrado Vivo · ≈{nd} em Destaques · {nf ? `≈${nf} em Filme` : "Filme sob demanda"}
+                  </p>
+                  <ul className="mt-5 flex-1 space-y-1.5 text-sm text-paper/75">
+                    {info?.itens.map((x) => <li key={x} className="flex gap-2"><span className="text-mint">✓</span>{x}</li>)}
+                  </ul>
+                  <ButtonLink href="/entrar?modo=cadastro" variant={p.destaque ? "primary" : "outline"} className="mt-5 w-full">
+                    Começar
+                  </ButtonLink>
+                </div>
+              );
+            })}
           </div>
-          <h3 className="mt-12 text-xl font-semibold">Planos mensais (cartão)</h3>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {PRICING.planos.map((p) => (
-              <Card key={p.codigo} className={p.destaque ? "border-gold/60" : ""}>
-                {p.destaque && <Badge tone="gold">Melhor custo</Badge>}
-                <p className="mt-2 font-semibold">{p.nome}</p>
-                <p className="font-serif text-3xl font-bold italic">{formatBRL(p.preco_brl)}<span className="text-base font-normal not-italic text-paper/50">/mês</span></p>
-                <p className="text-sm text-paper/60">{p.creditos.toLocaleString("pt-BR")} créditos por mês</p>
-              </Card>
-            ))}
-          </div>
+          <p className="mt-6 max-w-3xl text-xs text-paper/45">
+            Contagem baseada em vídeos de 1 minuto em 9:16. Filme consome mais porque cada segundo é gerado por IA; o app avisa antes.
+            Pix para pacote avulso, cartão para a mensalidade. Cancele quando quiser.
+          </p>
         </section>
 
         {/* FAQ */}
@@ -216,8 +272,8 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <Image src="/landing/lofi-5.webp" alt="" fill className="object-cover opacity-30" sizes="100vw" />
           <div className="relative mx-auto max-w-3xl px-5 py-24 text-center">
-            <h2 className="font-serif text-4xl font-bold italic sm:text-6xl">O primeiro capítulo é por nossa conta.</h2>
-            <p className="mt-4 text-lg text-paper/75">Crie a conta, ganhe {PRICING.bonus_cadastro} créditos e veja seu canal ganhar vida.</p>
+            <h2 className="font-serif text-4xl font-bold italic sm:text-6xl">A primeira história é por nossa conta.</h2>
+            <p className="mt-4 text-lg text-paper/75">Crie a conta e escreva seu primeiro roteiro sem pagar nada.</p>
             <ButtonLink href="/entrar?modo=cadastro" className="mt-8 px-8 py-3 text-base">Começar grátis</ButtonLink>
           </div>
         </section>

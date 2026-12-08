@@ -10,7 +10,7 @@
 -- =====================================================================================
 -- 20261207000100_schema.sql
 -- =====================================================================================
--- Feuilleton — 1/4: esquema
+-- Feuilleton - 1/5: esquema
 -- Rode no SQL Editor do Supabase (ou `supabase db push`). Idempotente onde dá.
 
 create extension if not exists pgcrypto with schema extensions;
@@ -234,7 +234,7 @@ create trigger subscriptions_touch before update on public.subscriptions for eac
 -- =====================================================================================
 -- 20261207000200_functions.sql
 -- =====================================================================================
--- Feuilleton — 2/4: funções (créditos atômicos, fila de jobs, pagamentos, limites)
+-- Feuilleton - 2/5: funções (créditos atômicos, fila de jobs, pagamentos, limites)
 -- Todas SECURITY DEFINER com search_path vazio e nomes totalmente qualificados.
 
 -- ---------------------------------------------------------------- utilitários
@@ -592,7 +592,7 @@ grant execute on function public.is_admin(uuid) to authenticated, service_role;
 -- =====================================================================================
 -- 20261207000300_rls.sql
 -- =====================================================================================
--- Feuilleton — 3/4: RLS ligado e FORÇADO em todas as tabelas, permissões mínimas por coluna.
+-- Feuilleton - 3/5: RLS ligado e FORÇADO em todas as tabelas, permissões mínimas por coluna.
 -- Regra geral: o usuário só lê o que é dele; escrita sensível (saldo, jobs, pagamentos) só pelas funções.
 
 do $$
@@ -678,7 +678,7 @@ create policy projects_delete on public.projects for delete to authenticated
 -- =====================================================================================
 -- 20261207000400_storage.sql
 -- =====================================================================================
--- Feuilleton — 4/4: Storage. Bucket privado 'media' com pastas por usuário: {user_id}/{project_id}/...
+-- Feuilleton - 4/5: Storage. Bucket privado 'media' com pastas por usuário: {user_id}/{project_id}/...
 -- Upload só pelo worker (service_role). O usuário lê os próprios arquivos (o app entrega links assinados).
 
 insert into storage.buckets (id, name, public, allowed_mime_types)
@@ -693,7 +693,31 @@ create policy media_owner_read on storage.objects for select to authenticated
 drop policy if exists media_admin_read on storage.objects;
 create policy media_admin_read on storage.objects for select to authenticated
   using (bucket_id = 'media' and public.is_admin((select auth.uid())));
--- Sem políticas de insert/update/delete para authenticated: só o service_role (worker/servidor) grava.
+-- Sem políticas de update. Insert/delete só nas pastas de referência do cliente (5/5);
+-- todo o resto do bucket continua gravável apenas pelo service_role (worker/servidor).
+
+-- =====================================================================================
+-- 20261207000500_storage_refs.sql
+-- =====================================================================================
+-- Feuilleton - 5/5: o cliente agora pode subir prints do produto/personagem.
+-- Só a pasta {user_id}/refs/... é gravável pelo próprio usuário; o resto do bucket segue fechado.
+-- Leitura já está coberta por media_owner_read (4/5).
+
+drop policy if exists media_owner_refs_insert on storage.objects;
+create policy media_owner_refs_insert on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'media'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+    and (storage.foldername(name))[2] = 'refs'
+  );
+
+drop policy if exists media_owner_refs_delete on storage.objects;
+create policy media_owner_refs_delete on storage.objects for delete to authenticated
+  using (
+    bucket_id = 'media'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+    and (storage.foldername(name))[2] = 'refs'
+  );
 
 -- =====================================================================================
 -- DEPOIS de criar a SUA conta no site (/entrar → Criar conta), rode isto UMA vez,

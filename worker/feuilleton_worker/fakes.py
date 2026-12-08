@@ -1,6 +1,8 @@
 """Banco/Storage e fornecedores FALSOS, para testes e para a amostra local (nenhuma chamada paga, nenhuma rede)."""
 import copy, io, json, subprocess, uuid
 from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 from PIL import Image
 
 class FakeStore:
@@ -37,7 +39,7 @@ class FakeProviders:
         p = self.images[self.i % len(self.images)]; self.i += 1
         im = Image.open(p).convert('RGB'); buf = io.BytesIO(); im.save(buf, 'PNG'); return buf.getvalue(), 'image/png'
     def video(self, model, prompt, image_url, seconds, aspect, audio, on_wait=None):
-        src = Path(image_url.replace('file://', '')); out = src.with_suffix(f'.{uuid.uuid4().hex[:6]}.mp4')
+        src = Path(url2pathname(urlparse(image_url).path)); out = src.with_suffix(f'.{uuid.uuid4().hex[:6]}.mp4')
         w, h = (1280, 720) if aspect != '9:16' else (720, 1280)
         vf = f"scale={w*2}:{h*2}:force_original_aspect_ratio=increase,crop={w*2}:{h*2},zoompan=z='min(zoom+0.0025,1.25)':d={int(seconds*25)}:s={w}x{h}:fps=25"
         subprocess.run([self.ff, '-y', '-v', 'error', '-loop', '1', '-i', str(src), '-vf', vf, '-t', str(seconds), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(out)], check=True)

@@ -3,6 +3,7 @@
   "estilos": {
     "lofi_webcomic": {
       "label": "Lofi webcomic (viral de virada)",
+      "familia": "2d",
       "referencia": "Vídeo viral de 07/12 (19:44): 2D lofi/webcomic, personagem consistente, imagem nova a cada 4–5 s, Ken Burns, frio na dor e quente depois da virada.",
       "segundos_por_imagem": 4.5,
       "formato_padrao": "16:9",
@@ -16,6 +17,7 @@
     },
     "ilustrado_quente": {
       "label": "Ilustrado quente (narrado emocional)",
+      "familia": "2d",
       "referencia": "Referência 1 (14:08): ilustração 2D quente (bege, dourado, pôr do sol), protagonista jovem recorrente de camiseta branca, imagem a cada 6–9 s, zoom/pan que nunca para, legenda curta em caixa preta.",
       "segundos_por_imagem": 7,
       "formato_padrao": "16:9",
@@ -29,6 +31,7 @@
     },
     "palito_explainer": {
       "label": "Palito explainer (dia 1, dia 2…)",
+      "familia": "2d",
       "referencia": "Referência 2 (29:34): vetor plano estilo explainer, boneco palito recorrente de capacete amarelo, cenários muito variados, contadores de tempo, legenda de 1–3 palavras, narração rápida.",
       "segundos_por_imagem": 5,
       "formato_padrao": "16:9",
@@ -42,6 +45,7 @@
     },
     "palito_expressivo": {
       "label": "Palito expressivo (Short em série)",
+      "familia": "cartoon",
       "referencia": "Referência 3 (0:34, 9:16): palito de rosto grande e expressivo sobre fundos ricos, cortes de ~2 s, closes de reação, objeto misterioso e “Continua…”.",
       "segundos_por_imagem": 2.5,
       "formato_padrao": "9:16",
@@ -55,6 +59,7 @@
     },
     "animacao_3d": {
       "label": "Animação 3D de longa (cenas e diálogos)",
+      "familia": "3d",
       "referencia": "Referências 4 e 5 (9:16): visual de longa de animação 3D, planos de 2–3 s, plano e contraplano nas falas, closes de reação, detalhes de produto, música contínua.",
       "segundos_por_imagem": 3,
       "formato_padrao": "9:16",

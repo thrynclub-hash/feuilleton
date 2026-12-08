@@ -10,6 +10,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // O cliente anexa até 3 prints do produto (6 MB cada) direto no formulário.
+  experimental: { serverActions: { bodySizeLimit: "20mb" } },
   turbopack: {
     rules: {
       "*.css": {

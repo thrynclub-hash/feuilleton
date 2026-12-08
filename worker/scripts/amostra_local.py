@@ -32,7 +32,7 @@ def main():
     imgs = [ROOT / 'public' / 'demo' / 'personagem.jpg'] + sorted((ROOT / 'brand' / 'arte-original').glob('lofi-cena-*.jpg'))
     project = {'id': '00000000-0000-4000-8000-000000000001', 'user_id': '00000000-0000-4000-8000-0000000000aa', 'title': 'Amostra', 'topic': 'Atendente com negócio secreto',
                'preset': 'virada_de_vida', 'style': 'lofi_webcomic', 'tier': TIER, 'engine': 'veo31_lite_mudo' if TIER == 'destaques' else None,
-               'aspect': '16:9', 'duration_s': 25, 'voice': 'pt-BR-AntonioNeural', 'script': None, 'characters': [], 'shots': [], 'meta': {},
+               'aspect': os.environ.get('AMOSTRA_ASPECT', '16:9'), 'duration_s': 25, 'voice': 'pt-BR-AntonioNeural', 'script': None, 'characters': [], 'shots': [], 'meta': {},
                'thumb_path': None, 'render_path': None}
     provider = 'piper' if voz.piper_available() else 'tom'
     s = SimpleNamespace(worker_id='amostra', workdir=str(work / 'tmp'), ffmpeg=shutil.which('ffmpeg') or 'ffmpeg', tts_provider=provider,

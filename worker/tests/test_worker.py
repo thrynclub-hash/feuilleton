@@ -3,13 +3,15 @@ import json, math, shutil, tempfile, unittest
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[2]
 from feuilleton_worker import pricing, prompts, catalog
 from feuilleton_worker.job_cost import job_max_credits
 from feuilleton_worker.fakes import FakeStore, FakeProviders
 from feuilleton_worker.pipeline import Job, compose_thumbnail
 from feuilleton_worker.providers import ProviderError, fal_video
-from feuilleton_worker.engine import montagem
+from feuilleton_worker.engine import montagem, sfx
 
 DOC = json.loads((Path(__file__).parent / 'roteiro_teste.json').read_text(encoding='utf-8'))
 
@@ -73,6 +75,41 @@ class Fornecedores(unittest.TestCase):
         txt = (d / 'a.ass').read_text()
         self.assertIn('Style: C,', txt); self.assertIn('DINHEIRO', txt); self.assertIn(',C,,', txt)
         shutil.rmtree(d)
+
+class MontagemMusical(unittest.TestCase):
+    def test_grade_de_corte_cai_no_bpm(self):
+        self.assertAlmostEqual(montagem.beat_grid('16:9'), 60 / 78)
+        self.assertAlmostEqual(montagem.beat_grid('9:16'), 30 / 78)
+        self.assertAlmostEqual(montagem.beat_grid('9:16', 120), 0.25)
+
+    def test_snap_respeita_a_fala(self):
+        grid = montagem.beat_grid('9:16')
+        # fala longa não pode ser encolhida abaixo da voz + respiro
+        d = montagem.snap_dur(3.3, 3.2, 0.14, grid)
+        self.assertGreaterEqual(d, 3.2 + 0.14 * 0.6)
+
+    def test_cue_sheet_ordenado_e_dentro_do_video(self):
+        shots = [
+            {'start': 0.0, 'act': 'dor'},
+            {'start': 2.5, 'act': 'dor'},
+            {'start': 5.0, 'act': 'virada'},
+            {'start': 8.0, 'act': 'recompensa'},
+        ]
+        words = [{'word': 'dinheiro', 'start': 7.9}, {'word': 'cliente', 'start': 8.6}]
+        cues = sfx.cue_sheet(shots, words, 10.0)
+        self.assertTrue(cues)
+        self.assertEqual(cues, sorted(cues, key=lambda c: c[0]))
+        self.assertTrue(all(0 <= t <= 10.0 for t, _, _ in cues))
+        self.assertIn('impact', {n for _, n, _ in cues})
+        self.assertIn('riser', {n for _, n, _ in cues})
+
+    def test_efeitos_deterministicos_e_sem_clipe(self):
+        shots = [{'start': 0.0, 'act': 'dor'}, {'start': 2.0, 'act': 'virada'}]
+        a = sfx.build(shots, [], 3.0)
+        b = sfx.build(shots, [], 3.0)
+        self.assertEqual(len(a), 3 * sfx.SR + 1)
+        self.assertLessEqual(float(np.abs(a).max()), 1.0)
+        self.assertTrue(np.array_equal(a, b))
 
 class Pipeline(unittest.TestCase):
     def setUp(self):
