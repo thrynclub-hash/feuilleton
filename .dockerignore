@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*
+!.env.example
+amostra
+brand
+public
+src
+supabase
+tests
+worker/tests
+**/__pycache__

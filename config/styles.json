@@ -1,0 +1,76 @@
+{
+  "observacao": "Visuais que reproduzem a linguagem das referências do Leonardo (ritmo, enquadramento, luz, legenda). Os personagens, roteiros, marcas e trilhas das referências NÃO são reutilizados; os personagens-padrão abaixo são originais.",
+  "estilos": {
+    "lofi_webcomic": {
+      "label": "Lofi webcomic (viral de virada)",
+      "referencia": "Vídeo viral de 07/12 (19:44): 2D lofi/webcomic, personagem consistente, imagem nova a cada 4–5 s, Ken Burns, frio na dor e quente depois da virada.",
+      "segundos_por_imagem": 4.5,
+      "formato_padrao": "16:9",
+      "legenda": { "modo": "destaque", "max_palavras": 3, "maiusculas": false },
+      "voz_padrao": "pt-BR-AntonioNeural",
+      "velocidade_voz": "-6%",
+      "musica": "lofi",
+      "prompt_estilo": "2D lofi webcomic illustration, clean confident outlines, soft cel shading with gentle gradients, slightly muted film-like colors, cinematic wide and medium shots, cozy urban Brazilian setting details, subtle paper grain, calm melancholic mood, no text, no letters, no logos, no watermark",
+      "personagem_padrao": "the same Brazilian man in every image: about 28 years old, short dark curly hair, light stubble, tired but kind eyes, dark green baseball cap, heather-gray hoodie over a white t-shirt, black backpack, worn white sneakers",
+      "camera": ["zoom_in", "pan_left", "pan_right", "zoom_out", "zoom_in_left", "zoom_in_right", "pan_up"]
+    },
+    "ilustrado_quente": {
+      "label": "Ilustrado quente (narrado emocional)",
+      "referencia": "Referência 1 (14:08): ilustração 2D quente (bege, dourado, pôr do sol), protagonista jovem recorrente de camiseta branca, imagem a cada 6–9 s, zoom/pan que nunca para, legenda curta em caixa preta.",
+      "segundos_por_imagem": 7,
+      "formato_padrao": "16:9",
+      "legenda": { "modo": "caixa", "max_palavras": 4, "maiusculas": true },
+      "voz_padrao": "pt-BR-AntonioNeural",
+      "velocidade_voz": "-8%",
+      "musica": "lofi_baixa",
+      "prompt_estilo": "warm 2D digital painting illustration, golden-hour palette of beige, honey, amber and sunset orange, soft painterly shading, gentle bloom on light sources, well-composed cinematic frame with depth, emotional storytelling, close-ups of hands and meaningful objects alternating with wide shots of the character small against windows and city views, no text, no letters, no logos, no watermark",
+      "personagem_padrao": "the same young Brazilian man in every image: about 25 years old, short wavy brown hair, clean-shaven, warm brown skin, plain white crew-neck t-shirt, dark jeans",
+      "camera": ["zoom_in", "zoom_out", "pan_right", "pan_left", "zoom_in_left"]
+    },
+    "palito_explainer": {
+      "label": "Palito explainer (dia 1, dia 2…)",
+      "referencia": "Referência 2 (29:34): vetor plano estilo explainer, boneco palito recorrente de capacete amarelo, cenários muito variados, contadores de tempo, legenda de 1–3 palavras, narração rápida.",
+      "segundos_por_imagem": 5,
+      "formato_padrao": "16:9",
+      "legenda": { "modo": "palavra", "max_palavras": 2, "maiusculas": true },
+      "voz_padrao": "pt-BR-AntonioNeural",
+      "velocidade_voz": "+6%",
+      "musica": "lofi",
+      "prompt_estilo": "flat vector explainer illustration, simple black stick figure with round head and thick clean lines, flat colorful backgrounds with simple geometric buildings and props, bright saturated palette, clear readable composition with the stick figure doing one obvious action, minimal shading, infographic feel, no text, no letters, no logos, no watermark",
+      "personagem_padrao": "the same stick figure in every image: black stick body, round white head with simple dot eyes, bright yellow construction helmet",
+      "camera": ["zoom_in", "pan_right", "pan_left", "zoom_out"]
+    },
+    "palito_expressivo": {
+      "label": "Palito expressivo (Short em série)",
+      "referencia": "Referência 3 (0:34, 9:16): palito de rosto grande e expressivo sobre fundos ricos, cortes de ~2 s, closes de reação, objeto misterioso e “Continua…”.",
+      "segundos_por_imagem": 2.5,
+      "formato_padrao": "9:16",
+      "legenda": { "modo": "destaque", "max_palavras": 3, "maiusculas": true },
+      "voz_padrao": "pt-BR-AntonioNeural",
+      "velocidade_voz": "+0%",
+      "musica": "lofi",
+      "prompt_estilo": "cute stick figure character with an oversized expressive head, big glossy eyes with highlights and very readable emotions, placed over a richly illustrated semi-realistic background with depth and soft lighting, vertical 9:16 composition, dramatic close-ups for reactions, shiny detailed props, no text, no letters, no logos, no watermark",
+      "personagem_padrao": "the same stick figure in every image: thin black stick body, big round head, large shiny brown eyes, small tuft of dark hair, simple blue t-shirt shape",
+      "camera": ["zoom_in", "zoom_in_left", "zoom_in_right", "zoom_out"]
+    },
+    "animacao_3d": {
+      "label": "Animação 3D de longa (cenas e diálogos)",
+      "referencia": "Referências 4 e 5 (9:16): visual de longa de animação 3D, planos de 2–3 s, plano e contraplano nas falas, closes de reação, detalhes de produto, música contínua.",
+      "segundos_por_imagem": 3,
+      "formato_padrao": "9:16",
+      "legenda": { "modo": "destaque", "max_palavras": 3, "maiusculas": false },
+      "voz_padrao": "pt-BR-AntonioNeural",
+      "velocidade_voz": "+0%",
+      "musica": "lofi",
+      "prompt_estilo": "stylized 3D animated feature film look, appealing expressive characters with soft subsurface skin, detailed Brazilian environments, warm cinematic lighting with rim light, shallow depth of field, vibrant but natural colors, dynamic camera angles, shot/reverse-shot framing for conversations, no text, no letters, no logos, no watermark",
+      "personagem_padrao": "the same Brazilian street-food vendor in every image: about 35 years old, friendly round face, short black hair, short beard, red cap, white t-shirt, dark apron",
+      "camera": ["zoom_in", "pan_right", "pan_left", "zoom_out", "pan_up"]
+    }
+  },
+  "climas": {
+    "dor": { "luz": "cold blue-gray palette, overcast dim light, muted desaturated colors", "grade": "dor" },
+    "correria": { "luz": "cool neutral palette, harsh fluorescent and phone-screen light", "grade": "correria" },
+    "virada": { "luz": "first warm orange light entering the scene, golden hour beginning", "grade": "virada" },
+    "recompensa": { "luz": "warm golden and orange palette, soft sunlight, cozy and peaceful", "grade": "recompensa" }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "atualizado_em": "2026-12-07",
+  "observacao": "Preços oficiais em US$ lidos em 07/12/2026. Fonte única para o app (TypeScript) e o worker (Python). Créditos = custo do fornecedor ÷ custo-base por crédito, arredondado para cima.",
+  "usd_brl": 5.9,
+  "credito_custo_base_brl": 0.025,
+  "margem_minima": 3,
+  "chars_por_segundo_narracao": 15,
+  "reserva_extra": 1.1,
+  "unidades": {
+    "roteiro": {
+      "label": "Roteiro, bíblia de personagens, cenas, títulos e descrição (Gemini 3.8 Flash)",
+      "usd": 0.026,
+      "creditos": 8,
+      "por": "a cada 10 min de vídeo",
+      "fonte": "https://ai.google.dev/gemini-api/docs/pricing",
+      "conta": "≈4 mil tokens de entrada × US$0,75/1M + ≈6 mil de saída (com raciocínio) × US$3,75/1M"
+    },
+    "imagem": {
+      "label": "Imagem 1K com referência do personagem (Nano Banana 2.1, Gemini API)",
+      "usd": 0.037,
+      "creditos": 9,
+      "por": "imagem",
+      "fonte": "https://ai.google.dev/gemini-api/docs/pricing",
+      "conta": "US$0,0336 por imagem 1K + ≈2,2 mil tokens de entrada (folha do personagem) × US$1,50/1M"
+    },
+    "tts_mil_caracteres": {
+      "label": "Narração Azure Speech pt-BR-AntonioNeural (neural padrão)",
+      "usd": 0.015,
+      "creditos": 4,
+      "por": "mil caracteres",
+      "fonte": "https://prices.azure.com/api/retail/prices (S1 Neural Text To Speech Characters: US$15 por 1M) e https://azure.microsoft.com/pricing/details/speech/ (0,5M grátis/mês no F0)",
+      "conta": "US$15 ÷ 1.000"
+    },
+    "render_minuto": {
+      "label": "Montagem/render no worker (CPU, RAM, Storage e download)",
+      "usd": 0.012,
+      "creditos": 4,
+      "por": "minuto de vídeo (× fator do estilo)",
+      "fonte": "https://railway.com/pricing e https://supabase.com/pricing",
+      "conta": "≈70 s de CPU por minuto (US$20/vCPU-mês) + 1 GB RAM + ≈60 MB de Storage/download (US$0,09/GB)"
+    }
+  },
+  "motores_video": {
+    "veo31_lite_mudo": {
+      "label": "Veo 3.1 Lite (sem áudio)",
+      "fornecedor": "fal.ai",
+      "modelo": "fal-ai/veo3.1/lite/image-to-video",
+      "usd_s": 0.03,
+      "creditos_s": 8,
+      "audio": false,
+      "duracoes": [
+        4,
+        6,
+        8
+      ],
+      "nota": "Movimento nos planos-chave do Destaques Animados.",
+      "fonte": "https://fal.ai/models/fal-ai/veo3.1/lite/image-to-video"
+    },
+    "veo31_lite": {
+      "label": "Veo 3.1 Lite (com áudio e fala)",
+      "fornecedor": "fal.ai",
+      "modelo": "fal-ai/veo3.1/lite/image-to-video",
+      "usd_s": 0.05,
+      "creditos_s": 12,
+      "audio": true,
+      "duracoes": [
+        4,
+        6,
+        8
+      ],
+      "nota": "Filme Essencial: mais barato com lip sync.",
+      "fonte": "https://fal.ai/models/fal-ai/veo3.1/lite/image-to-video"
+    },
+    "veo31_fast": {
+      "label": "Veo 3.1 Fast (com áudio e fala)",
+      "fornecedor": "fal.ai",
+      "modelo": "fal-ai/veo3.1/fast/image-to-video",
+      "usd_s": 0.15,
+      "creditos_s": 36,
+      "audio": true,
+      "duracoes": [
+        4,
+        6,
+        8
+      ],
+      "nota": "Filme Padrão: melhor custo-benefício com fala em português.",
+      "fonte": "https://fal.ai/models/fal-ai/veo3.1/fast/image-to-video"
+    },
+    "seedance25_flash": {
+      "label": "Seedance 2.5 Flash 720p (com áudio)",
+      "fornecedor": "fal.ai",
+      "modelo": "bytedance/seedance-2.5/flash/image-to-video",
+      "usd_s": 0.3024,
+      "creditos_s": 72,
+      "audio": true,
+      "duracoes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "nota": "Movimento de câmera e ação melhores que o Veo Fast.",
+      "fonte": "https://fal.ai/learn/devs/seedance-2-5-flash-vs-seedance-2-5"
+    },
+    "veo31": {
+      "label": "Veo 3.1 (qualidade máxima, com áudio)",
+      "fornecedor": "fal.ai",
+      "modelo": "fal-ai/veo3.1/image-to-video",
+      "usd_s": 0.4,
+      "creditos_s": 95,
+      "audio": true,
+      "duracoes": [
+        4,
+        6,
+        8
+      ],
+      "nota": "Filme Máximo (Google): melhor fala e lip sync.",
+      "fonte": "https://fal.ai/models/fal-ai/veo3.1/image-to-video"
+    },
+    "seedance25": {
+      "label": "Seedance 2.5 720p (qualidade máxima, com áudio)",
+      "fornecedor": "fal.ai",
+      "modelo": "bytedance/seedance-2.5/image-to-video",
+      "usd_s": 0.473,
+      "creditos_s": 112,
+      "audio": true,
+      "duracoes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "nota": "Filme Máximo (ByteDance): o topo em ação, câmera e consistência.",
+      "fonte": "https://fal.ai/seedance-2.5"
+    }
+  },
+  "tiers": {
+    "narrado": {
+      "label": "Narrado",
+      "resumo": "Ilustrações com zoom e pan lentos, narração, legenda colorida e trilha. O mais barato.",
+      "animacao": 0,
+      "render_fator": 1.0,
+      "motores": [],
+      "duracao_max_s": 1800
+    },
+    "vivo": {
+      "label": "Narrado Vivo",
+      "resumo": "Narrado + parallax, chuva, poeira, brilho de tela e grão. A cena nunca fica parada. Sem custo de IA de vídeo.",
+      "animacao": 0,
+      "render_fator": 1.6,
+      "motores": [],
+      "duracao_max_s": 1800
+    },
+    "destaques": {
+      "label": "Destaques Animados",
+      "resumo": "Vivo + clipes de IA nos momentos-chave (gancho, viradas e final).",
+      "animacao": 0.2,
+      "render_fator": 1.5,
+      "motores": [
+        "veo31_lite_mudo"
+      ],
+      "motor_padrao": "veo31_lite_mudo",
+      "clipe_s": 4,
+      "duracao_max_s": 1200
+    },
+    "filme": {
+      "label": "Filme",
+      "resumo": "Toda cena animada por IA, com falas e lip sync. Escolha o motor: Essencial, Padrão ou Máximo.",
+      "animacao": 1,
+      "render_fator": 0.55,
+      "motores": [
+        "veo31_lite",
+        "veo31_fast",
+        "seedance25_flash",
+        "veo31",
+        "seedance25"
+      ],
+      "motor_padrao": "veo31_fast",
+      "segundos_por_plano_min": 4,
+      "duracao_max_s": 600
+    }
+  },
+  "pacotes": [
+    {
+      "codigo": "teste",
+      "nome": "Teste",
+      "creditos": 300,
+      "preco_brl": 29.9,
+      "destaque": false
+    },
+    {
+      "codigo": "criador",
+      "nome": "Criador",
+      "creditos": 1200,
+      "preco_brl": 109.0,
+      "destaque": true
+    },
+    {
+      "codigo": "estudio",
+      "nome": "Estúdio",
+      "creditos": 4000,
+      "preco_brl": 339.0,
+      "destaque": false
+    },
+    {
+      "codigo": "produtora",
+      "nome": "Produtora",
+      "creditos": 15000,
+      "preco_brl": 1199.0,
+      "destaque": false
+    }
+  ],
+  "planos": [
+    {
+      "codigo": "plano_criador",
+      "nome": "Criador mensal",
+      "creditos": 1100,
+      "preco_brl": 97.0,
+      "destaque": false
+    },
+    {
+      "codigo": "plano_pro",
+      "nome": "Pro mensal",
+      "creditos": 3500,
+      "preco_brl": 297.0,
+      "destaque": true
+    },
+    {
+      "codigo": "plano_estudio",
+      "nome": "Estúdio mensal",
+      "creditos": 12400,
+      "preco_brl": 997.0,
+      "destaque": false
+    }
+  ],
+  "taxas_pagamento": {
+    "mercadopago_pix": 0.0099,
+    "mercadopago_cartao_na_hora": 0.0498,
+    "fonte": "https://www.mercadopago.com.br/ferramentas-para-vender/check-out"
+  },
+  "bonus_cadastro": 50,
+  "limites": {
+    "max_creditos_por_job": 90000,
+    "jobs_simultaneos": 2,
+    "jobs_por_hora": 30,
+    "regeneracoes_por_hora": 60,
+    "max_personagens": 3
+  }
+}

@@ -1,0 +1,7 @@
+{"titulo": "Teste", "gancho": "Seis e quarenta.", "personagens": [{"nome": "Rafa", "papel": "protagonista", "descricao_visual_en": "man with green cap"}],
+ "cenas": [
+  {"ato": "dor", "tipo": "narracao", "texto": "Seis e quarenta, e mais um boleto vencendo.", "visual_en": "bus"},
+  {"ato": "virada", "tipo": "narracao", "texto": "O primeiro cliente pagou.", "visual_en": "laptop"},
+  {"ato": "recompensa", "tipo": "narracao", "texto": "Liberdade em silêncio.", "visual_en": "rooftop"}
+ ],
+ "cta_final": "E você?", "titulos": ["Teste"], "descricao": "d", "tags": ["t"], "texto_thumbnail": "TESTE", "thumbnail_en": "man"}

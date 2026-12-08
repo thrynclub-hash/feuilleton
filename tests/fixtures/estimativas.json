@@ -1,0 +1,1172 @@
+[
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "lofi_webcomic",
+   "durationS": 45
+  },
+  "credits": 124,
+  "usd": 0.4891
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "lofi_webcomic",
+   "durationS": 60
+  },
+  "credits": 160,
+  "usd": 0.6435
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "lofi_webcomic",
+   "durationS": 600
+  },
+  "credits": 1308,
+  "usd": 5.313
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "ilustrado_quente",
+   "durationS": 45
+  },
+  "credits": 97,
+  "usd": 0.3781
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "ilustrado_quente",
+   "durationS": 60
+  },
+  "credits": 115,
+  "usd": 0.4585
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "ilustrado_quente",
+   "durationS": 600
+  },
+  "credits": 876,
+  "usd": 3.537
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "palito_explainer",
+   "durationS": 45
+  },
+  "credits": 115,
+  "usd": 0.4521
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "palito_explainer",
+   "durationS": 60
+  },
+  "credits": 142,
+  "usd": 0.5695
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "palito_explainer",
+   "durationS": 600
+  },
+  "credits": 1182,
+  "usd": 4.795
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "palito_expressivo",
+   "durationS": 45
+  },
+  "credits": 196,
+  "usd": 0.7851
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "palito_expressivo",
+   "durationS": 60
+  },
+  "credits": 250,
+  "usd": 1.0135
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "palito_expressivo",
+   "durationS": 600
+  },
+  "credits": 2262,
+  "usd": 9.235
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "animacao_3d",
+   "durationS": 45
+  },
+  "credits": 169,
+  "usd": 0.6741
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "animacao_3d",
+   "durationS": 60
+  },
+  "credits": 214,
+  "usd": 0.8655
+ },
+ {
+  "input": {
+   "tier": "narrado",
+   "style": "animacao_3d",
+   "durationS": 600
+  },
+  "credits": 1902,
+  "usd": 7.755
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "lofi_webcomic",
+   "durationS": 45
+  },
+  "credits": 128,
+  "usd": 0.4945
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "lofi_webcomic",
+   "durationS": 60
+  },
+  "credits": 164,
+  "usd": 0.6507
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "lofi_webcomic",
+   "durationS": 600
+  },
+  "credits": 1332,
+  "usd": 5.385
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "ilustrado_quente",
+   "durationS": 45
+  },
+  "credits": 101,
+  "usd": 0.3835
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "ilustrado_quente",
+   "durationS": 60
+  },
+  "credits": 119,
+  "usd": 0.4657
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "ilustrado_quente",
+   "durationS": 600
+  },
+  "credits": 900,
+  "usd": 3.609
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "palito_explainer",
+   "durationS": 45
+  },
+  "credits": 119,
+  "usd": 0.4575
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "palito_explainer",
+   "durationS": 60
+  },
+  "credits": 146,
+  "usd": 0.5767
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "palito_explainer",
+   "durationS": 600
+  },
+  "credits": 1206,
+  "usd": 4.867
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "palito_expressivo",
+   "durationS": 45
+  },
+  "credits": 200,
+  "usd": 0.7905
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "palito_expressivo",
+   "durationS": 60
+  },
+  "credits": 254,
+  "usd": 1.0207
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "palito_expressivo",
+   "durationS": 600
+  },
+  "credits": 2286,
+  "usd": 9.307
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "animacao_3d",
+   "durationS": 45
+  },
+  "credits": 173,
+  "usd": 0.6795
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "animacao_3d",
+   "durationS": 60
+  },
+  "credits": 218,
+  "usd": 0.8727
+ },
+ {
+  "input": {
+   "tier": "vivo",
+   "style": "animacao_3d",
+   "durationS": 600
+  },
+  "credits": 1926,
+  "usd": 7.827
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "lofi_webcomic",
+   "durationS": 45,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 224,
+  "usd": 0.8536
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "lofi_webcomic",
+   "durationS": 60,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 260,
+  "usd": 1.0095
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "lofi_webcomic",
+   "durationS": 600,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 2192,
+  "usd": 8.613
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "ilustrado_quente",
+   "durationS": 45,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 197,
+  "usd": 0.7426
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "ilustrado_quente",
+   "durationS": 60,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 215,
+  "usd": 0.8245
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "ilustrado_quente",
+   "durationS": 600,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 1472,
+  "usd": 5.757
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "palito_explainer",
+   "durationS": 45,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 215,
+  "usd": 0.8166
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "palito_explainer",
+   "durationS": 60,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 242,
+  "usd": 0.9355
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "palito_explainer",
+   "durationS": 600,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 1970,
+  "usd": 7.735
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "palito_expressivo",
+   "durationS": 45,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 328,
+  "usd": 1.2696
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "palito_expressivo",
+   "durationS": 60,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 414,
+  "usd": 1.6195
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "palito_expressivo",
+   "durationS": 600,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 3818,
+  "usd": 15.055
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "animacao_3d",
+   "durationS": 45,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 269,
+  "usd": 1.0386
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "animacao_3d",
+   "durationS": 60,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 346,
+  "usd": 1.3515
+ },
+ {
+  "input": {
+   "tier": "destaques",
+   "style": "animacao_3d",
+   "durationS": 600,
+   "engine": "veo31_lite_mudo"
+  },
+  "credits": 3202,
+  "usd": 12.615
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 45,
+   "engine": "veo31_lite"
+  },
+  "credits": 682,
+  "usd": 2.8111
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 60,
+   "engine": "veo31_lite"
+  },
+  "credits": 844,
+  "usd": 3.4901
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 600,
+   "engine": "veo31_lite"
+  },
+  "credits": 8186,
+  "usd": 34.001
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 45,
+   "engine": "veo31_fast"
+  },
+  "credits": 1834,
+  "usd": 7.6111
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 60,
+   "engine": "veo31_fast"
+  },
+  "credits": 2284,
+  "usd": 9.4901
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 600,
+   "engine": "veo31_fast"
+  },
+  "credits": 22586,
+  "usd": 94.001
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 45,
+   "engine": "seedance25_flash"
+  },
+  "credits": 3355,
+  "usd": 14.0561
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 60,
+   "engine": "seedance25_flash"
+  },
+  "credits": 4462,
+  "usd": 18.7081
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 600,
+   "engine": "seedance25_flash"
+  },
+  "credits": 44366,
+  "usd": 186.181
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 45,
+   "engine": "veo31"
+  },
+  "credits": 4666,
+  "usd": 19.6111
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 60,
+   "engine": "veo31"
+  },
+  "credits": 5824,
+  "usd": 24.4901
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 600,
+   "engine": "veo31"
+  },
+  "credits": 57986,
+  "usd": 244.001
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 45,
+   "engine": "seedance25"
+  },
+  "credits": 5155,
+  "usd": 21.7331
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 60,
+   "engine": "seedance25"
+  },
+  "credits": 6862,
+  "usd": 28.9441
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "lofi_webcomic",
+   "durationS": 600,
+   "engine": "seedance25"
+  },
+  "credits": 68366,
+  "usd": 288.541
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 45,
+   "engine": "veo31_lite"
+  },
+  "credits": 664,
+  "usd": 2.7371
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 60,
+   "engine": "veo31_lite"
+  },
+  "credits": 874,
+  "usd": 3.6161
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 600,
+   "engine": "veo31_lite"
+  },
+  "credits": 7961,
+  "usd": 33.076
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 45,
+   "engine": "veo31_fast"
+  },
+  "credits": 1816,
+  "usd": 7.5371
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 60,
+   "engine": "veo31_fast"
+  },
+  "credits": 2410,
+  "usd": 10.0161
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 600,
+   "engine": "veo31_fast"
+  },
+  "credits": 22361,
+  "usd": 93.076
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 45,
+   "engine": "seedance25_flash"
+  },
+  "credits": 3625,
+  "usd": 15.1917
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 60,
+   "engine": "seedance25_flash"
+  },
+  "credits": 4651,
+  "usd": 19.5043
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 600,
+   "engine": "seedance25_flash"
+  },
+  "credits": 44204,
+  "usd": 185.5278
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 45,
+   "engine": "veo31"
+  },
+  "credits": 4648,
+  "usd": 19.5371
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 60,
+   "engine": "veo31"
+  },
+  "credits": 6186,
+  "usd": 26.0161
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 600,
+   "engine": "veo31"
+  },
+  "credits": 57761,
+  "usd": 243.076
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 45,
+   "engine": "seedance25"
+  },
+  "credits": 5585,
+  "usd": 23.5511
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 60,
+   "engine": "seedance25"
+  },
+  "credits": 7171,
+  "usd": 30.2521
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "ilustrado_quente",
+   "durationS": 600,
+   "engine": "seedance25"
+  },
+  "credits": 68284,
+  "usd": 288.229
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 45,
+   "engine": "veo31_lite"
+  },
+  "credits": 682,
+  "usd": 2.8111
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 60,
+   "engine": "veo31_lite"
+  },
+  "credits": 844,
+  "usd": 3.4901
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 600,
+   "engine": "veo31_lite"
+  },
+  "credits": 8186,
+  "usd": 34.001
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 45,
+   "engine": "veo31_fast"
+  },
+  "credits": 1834,
+  "usd": 7.6111
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 60,
+   "engine": "veo31_fast"
+  },
+  "credits": 2284,
+  "usd": 9.4901
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 600,
+   "engine": "veo31_fast"
+  },
+  "credits": 22586,
+  "usd": 94.001
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 45,
+   "engine": "seedance25_flash"
+  },
+  "credits": 3355,
+  "usd": 14.0561
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 60,
+   "engine": "seedance25_flash"
+  },
+  "credits": 4462,
+  "usd": 18.7081
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 600,
+   "engine": "seedance25_flash"
+  },
+  "credits": 44366,
+  "usd": 186.181
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 45,
+   "engine": "veo31"
+  },
+  "credits": 4666,
+  "usd": 19.6111
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 60,
+   "engine": "veo31"
+  },
+  "credits": 5824,
+  "usd": 24.4901
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 600,
+   "engine": "veo31"
+  },
+  "credits": 57986,
+  "usd": 244.001
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 45,
+   "engine": "seedance25"
+  },
+  "credits": 5155,
+  "usd": 21.7331
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 60,
+   "engine": "seedance25"
+  },
+  "credits": 6862,
+  "usd": 28.9441
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_explainer",
+   "durationS": 600,
+   "engine": "seedance25"
+  },
+  "credits": 68366,
+  "usd": 288.541
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 45,
+   "engine": "veo31_lite"
+  },
+  "credits": 718,
+  "usd": 2.9591
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 60,
+   "engine": "veo31_lite"
+  },
+  "credits": 889,
+  "usd": 3.6751
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 600,
+   "engine": "veo31_lite"
+  },
+  "credits": 8636,
+  "usd": 35.851
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 45,
+   "engine": "veo31_fast"
+  },
+  "credits": 1870,
+  "usd": 7.7591
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 60,
+   "engine": "veo31_fast"
+  },
+  "credits": 2329,
+  "usd": 9.6751
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 600,
+   "engine": "veo31_fast"
+  },
+  "credits": 23036,
+  "usd": 95.851
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 45,
+   "engine": "seedance25_flash"
+  },
+  "credits": 3598,
+  "usd": 15.0743
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 60,
+   "engine": "seedance25_flash"
+  },
+  "credits": 4489,
+  "usd": 18.8191
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 600,
+   "engine": "seedance25_flash"
+  },
+  "credits": 44636,
+  "usd": 187.291
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 45,
+   "engine": "veo31"
+  },
+  "credits": 4702,
+  "usd": 19.7591
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 60,
+   "engine": "veo31"
+  },
+  "credits": 5869,
+  "usd": 24.6751
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 600,
+   "engine": "veo31"
+  },
+  "credits": 58436,
+  "usd": 245.851
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 45,
+   "engine": "seedance25"
+  },
+  "credits": 5518,
+  "usd": 23.2631
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 60,
+   "engine": "seedance25"
+  },
+  "credits": 6889,
+  "usd": 29.0551
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "palito_expressivo",
+   "durationS": 600,
+   "engine": "seedance25"
+  },
+  "credits": 68636,
+  "usd": 289.651
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 45,
+   "engine": "veo31_lite"
+  },
+  "credits": 718,
+  "usd": 2.9591
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 60,
+   "engine": "veo31_lite"
+  },
+  "credits": 889,
+  "usd": 3.6751
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 600,
+   "engine": "veo31_lite"
+  },
+  "credits": 8636,
+  "usd": 35.851
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 45,
+   "engine": "veo31_fast"
+  },
+  "credits": 1870,
+  "usd": 7.7591
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 60,
+   "engine": "veo31_fast"
+  },
+  "credits": 2329,
+  "usd": 9.6751
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 600,
+   "engine": "veo31_fast"
+  },
+  "credits": 23036,
+  "usd": 95.851
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 45,
+   "engine": "seedance25_flash"
+  },
+  "credits": 3598,
+  "usd": 15.0743
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 60,
+   "engine": "seedance25_flash"
+  },
+  "credits": 4489,
+  "usd": 18.8191
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 600,
+   "engine": "seedance25_flash"
+  },
+  "credits": 44636,
+  "usd": 187.291
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 45,
+   "engine": "veo31"
+  },
+  "credits": 4702,
+  "usd": 19.7591
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 60,
+   "engine": "veo31"
+  },
+  "credits": 5869,
+  "usd": 24.6751
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 600,
+   "engine": "veo31"
+  },
+  "credits": 58436,
+  "usd": 245.851
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 45,
+   "engine": "seedance25"
+  },
+  "credits": 5518,
+  "usd": 23.2631
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 60,
+   "engine": "seedance25"
+  },
+  "credits": 6889,
+  "usd": 29.0551
+ },
+ {
+  "input": {
+   "tier": "filme",
+   "style": "animacao_3d",
+   "durationS": 600,
+   "engine": "seedance25"
+  },
+  "credits": 68636,
+  "usd": 289.651
+ }
+]

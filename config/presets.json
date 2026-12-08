@@ -1,0 +1,109 @@
+{
+  "observacao": "Fórmulas de roteiro. Cada ato tem um 'clima' (dor/correria/virada/recompensa) que controla luz, cor e trilha.",
+  "presets": {
+    "virada_de_vida": {
+      "label": "Virada de vida (viral)",
+      "descricao": "POV “você”: da rotina que sufoca à liberdade silenciosa. Gancho de mistério nos primeiros 30 s.",
+      "estilo_padrao": "lofi_webcomic",
+      "tier_sugerido": "vivo",
+      "formato_padrao": "16:9",
+      "duracao_padrao_s": 600,
+      "atos": [
+        { "id": "dor", "nome": "Dor", "proporcao": 0.18, "clima": "dor", "objetivo": "Rotina que sufoca, contas, cansaço. Abrir com o gancho de mistério (um detalhe que só será explicado no fim)." },
+        { "id": "correria", "nome": "Correria", "proporcao": 0.26, "clima": "correria", "objetivo": "O plano secreto: tentativas, madrugadas, pequenos avanços com marcos de tempo (dia 1, mês 3)." },
+        { "id": "virada", "nome": "Virada", "proporcao": 0.28, "clima": "virada", "objetivo": "O primeiro resultado real, a dúvida, a decisão. Luz começa a esquentar." },
+        { "id": "recompensa", "nome": "Recompensa", "proporcao": 0.28, "clima": "recompensa", "objetivo": "Liberdade discreta, revelar o mistério do gancho, moral curta e pergunta ao espectador." }
+      ],
+      "regras": [
+        "Narração em 2ª pessoa (você), calma, frases curtas.",
+        "Gancho de mistério em até 30 segundos; a resposta só no ato final.",
+        "Marcos de tempo para estruturar (dia 1, primeiro mês, 365 dias).",
+        "Palavras de dinheiro e de problema aparecem com naturalidade (as legendas colorem).",
+        "Termine com uma moral própria em uma frase e uma pergunta para os comentários.",
+        "Nada de promessas de ganho fácil ou números de renda irreais."
+      ],
+      "exemplo_tema": "Um atendente de telemarketing que montou, em segredo, um negócio de consertos pelo celular."
+    },
+    "caderno_signos": {
+      "label": "Caderno dos Signos",
+      "descricao": "Um signo vive uma situação do dia a dia com humor e identificação. Astrologia como entretenimento.",
+      "estilo_padrao": "ilustrado_quente",
+      "tier_sugerido": "narrado",
+      "formato_padrao": "16:9",
+      "duracao_padrao_s": 480,
+      "atos": [
+        { "id": "gancho", "nome": "Gancho", "proporcao": 0.12, "clima": "correria", "objetivo": "Situação hipotética forte nos primeiros 4 segundos (Imagine se…)." },
+        { "id": "identificacao", "nome": "Identificação", "proporcao": 0.3, "clima": "dor", "objetivo": "Traços do signo em cenas concretas e engraçadas; o público se reconhece." },
+        { "id": "conflito", "nome": "Conflito", "proporcao": 0.3, "clima": "virada", "objetivo": "O signo enfrenta a situação do seu jeito; marcos de tempo (30 dias, 1 ano)." },
+        { "id": "desfecho", "nome": "Desfecho", "proporcao": 0.28, "clima": "recompensa", "objetivo": "Final com lição leve e pergunta: e o seu signo, faria o quê?" }
+      ],
+      "regras": [
+        "Narração em 2ª pessoa ou contando a história do signo, tom carinhoso e bem-humorado.",
+        "Astrologia é entretenimento: sem previsões de saúde, dinheiro garantido ou conselhos médicos.",
+        "Cite o signo no título e nos primeiros 10 segundos.",
+        "Termine com pergunta para comentários e convite para o próximo signo."
+      ],
+      "exemplo_tema": "Virgem ganhou na loteria: os primeiros 365 dias."
+    },
+    "dia_a_dia": {
+      "label": "Dia 1, dia 2… (desafio)",
+      "descricao": "Jornada contada em marcos de tempo, ritmo rápido, final com pergunta.",
+      "estilo_padrao": "palito_explainer",
+      "tier_sugerido": "vivo",
+      "formato_padrao": "16:9",
+      "duracao_padrao_s": 600,
+      "atos": [
+        { "id": "promessa", "nome": "Promessa", "proporcao": 0.1, "clima": "correria", "objetivo": "Adiante a conclusão no gancho (no ano 6 você vai…)." },
+        { "id": "comeco", "nome": "Começo", "proporcao": 0.3, "clima": "dor", "objetivo": "Dia 1, dia 2, dia 3: dificuldades concretas e números." },
+        { "id": "virada", "nome": "Virada", "proporcao": 0.3, "clima": "virada", "objetivo": "O que mudou o jogo, com marcos maiores (mês 6, ano 2)." },
+        { "id": "resultado", "nome": "Resultado", "proporcao": 0.3, "clima": "recompensa", "objetivo": "Onde chegou, lição prática e CTA para os comentários." }
+      ],
+      "regras": [
+        "Narração rápida em 2ª pessoa, cada cena com um marco de tempo ou número.",
+        "Cenários sempre diferentes (rua, casa, mercado, escritório, mapa, calendário).",
+        "Feche com: me conta nos comentários…"
+      ],
+      "exemplo_tema": "Você tem 100 dias para sair do zero e abrir sua primeira loja."
+    },
+    "serie_curta": {
+      "label": "Série curta (Shorts) com “Continua…”",
+      "descricao": "Episódio vertical de 30–90 s: gancho em 4 s, diálogo curto, reação, objeto misterioso e “Continua…”.",
+      "estilo_padrao": "palito_expressivo",
+      "tier_sugerido": "destaques",
+      "formato_padrao": "9:16",
+      "duracao_padrao_s": 45,
+      "atos": [
+        { "id": "gancho", "nome": "Gancho", "proporcao": 0.15, "clima": "dor", "objetivo": "Frase do narrador com promessa forte em até 4 segundos." },
+        { "id": "situacao", "nome": "Situação", "proporcao": 0.4, "clima": "correria", "objetivo": "Diálogo curto entre 2 personagens, closes de reação." },
+        { "id": "misterio", "nome": "Mistério", "proporcao": 0.3, "clima": "virada", "objetivo": "Um objeto ou frase que muda tudo." },
+        { "id": "continua", "nome": "Continua", "proporcao": 0.15, "clima": "recompensa", "objetivo": "Reação final e “Continua…”." }
+      ],
+      "regras": [
+        "No máximo 2 ou 3 personagens, falas de até 12 palavras.",
+        "Cada cena 2–3 segundos.",
+        "Última fala do narrador: Continua…"
+      ],
+      "exemplo_tema": "Ele tinha só R$ 5 e recebeu um envelope dourado de um desconhecido."
+    },
+    "negocio": {
+      "label": "Divulgação de negócio (história)",
+      "descricao": "Conflito pessoal, virada com o produto, demonstração e prova social, em clima de animação 3D.",
+      "estilo_padrao": "animacao_3d",
+      "tier_sugerido": "filme",
+      "formato_padrao": "9:16",
+      "duracao_padrao_s": 90,
+      "atos": [
+        { "id": "conflito", "nome": "Conflito", "proporcao": 0.25, "clima": "dor", "objetivo": "Alguém duvida do sonho do protagonista (diálogo)." },
+        { "id": "produto", "nome": "Produto", "proporcao": 0.25, "clima": "correria", "objetivo": "O produto entra na história de forma natural (celular, balcão, uso real)." },
+        { "id": "demonstracao", "nome": "Demonstração", "proporcao": 0.25, "clima": "virada", "objetivo": "Cliente usa, detalhe do produto em close, reação." },
+        { "id": "resultado", "nome": "Resultado", "proporcao": 0.25, "clima": "recompensa", "objetivo": "Prova social honesta e chamada para ação." }
+      ],
+      "regras": [
+        "Use apenas o nome e os dados do negócio informados pelo usuário.",
+        "Números de resultado só se forem reais; senão, deixe claro que é encenação.",
+        "Diálogos curtos e naturais, plano e contraplano."
+      ],
+      "exemplo_tema": "Açaí da Praia: o vendedor que ninguém levava a sério."
+    }
+  }
+}
