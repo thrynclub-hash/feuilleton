@@ -291,7 +291,7 @@ $$;
 -- ---------------------------------------------------------------- novo usuário: perfil, carteira e bônus
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare v_bonus integer := public.setting_int('signup_bonus_credits', 50); v_pay public.payments;
+declare v_bonus integer := public.setting_int('signup_bonus_credits', 50); v_pay public.payments%ROWTYPE;
 begin
   insert into public.profiles(id, display_name)
   values (new.id, left(coalesce(new.raw_user_meta_data ->> 'name', split_part(coalesce(new.email, ''), '@', 1)), 80))
@@ -334,7 +334,7 @@ create or replace function public.enqueue_job(
   p_user uuid, p_project uuid, p_kind text, p_params jsonb, p_max_credits integer, p_idem text
 ) returns public.jobs
 language plpgsql security definer set search_path = '' as $$
-declare v_job public.jobs; v_open integer; v_hour integer;
+declare v_job public.jobs%ROWTYPE; v_open integer; v_hour integer;
 begin
   if p_max_credits < 0 then raise exception 'creditos_invalidos'; end if;
   if p_max_credits > public.setting_int('max_credits_per_job', 90000) then
@@ -402,7 +402,7 @@ end $$;
 create or replace function public.job_charge(
   p_job uuid, p_provider text, p_model text, p_units numeric, p_unit text, p_cost_usd numeric, p_credits integer
 ) returns integer language plpgsql security definer set search_path = '' as $$
-declare v_job public.jobs;
+declare v_job public.jobs%ROWTYPE;
 begin
   select * into v_job from public.jobs j where j.id = p_job for update;
   if not found or v_job.status <> 'running' then raise exception 'job_inativo' using errcode = 'P0001'; end if;
@@ -420,7 +420,7 @@ end $$;
 -- encerra o job; devolve o que não foi usado (idempotente)
 create or replace function public.job_finish(p_job uuid, p_status text, p_error text, p_result jsonb, p_retry boolean)
 returns public.jobs language plpgsql security definer set search_path = '' as $$
-declare v_job public.jobs; v_refund integer;
+declare v_job public.jobs%ROWTYPE; v_refund integer;
 begin
   select * into v_job from public.jobs j where j.id = p_job for update;
   if not found then raise exception 'job_nao_encontrado'; end if;
@@ -458,7 +458,7 @@ end $$;
 -- o usuário pode cancelar um job que ainda está na fila
 create or replace function public.cancel_my_job(p_job uuid) returns public.jobs
 language plpgsql security definer set search_path = '' as $$
-declare v_job public.jobs;
+declare v_job public.jobs%ROWTYPE;
 begin
   select * into v_job from public.jobs j where j.id = p_job and j.user_id = auth.uid();
   if not found then raise exception 'job_nao_encontrado' using errcode = 'P0001'; end if;
@@ -473,7 +473,7 @@ create or replace function public.payment_upsert_and_credit(
   p_credits integer, p_amount numeric, p_product text, p_checkout uuid, p_reason text, p_raw jsonb,
   p_email text default null
 ) returns boolean language plpgsql security definer set search_path = '' as $$
-declare v_pay public.payments;
+declare v_pay public.payments%ROWTYPE;
 begin
   insert into public.payments(provider, provider_payment_id, user_id, status, approved, credits, amount_brl, product_code, checkout_id, raw, payer_email)
   values (p_provider, p_payment_id, p_user, p_status, p_approved, coalesce(p_credits, 0), p_amount, p_product, p_checkout, p_raw, lower(p_email))
@@ -498,7 +498,7 @@ end $$;
 -- estorno/chargeback: tira os créditos que ainda existirem (nunca deixa negativo)
 create or replace function public.payment_reverse(p_provider text, p_payment_id text, p_status text, p_raw jsonb)
 returns integer language plpgsql security definer set search_path = '' as $$
-declare v_pay public.payments; v_taken integer := 0; r record;
+declare v_pay public.payments%ROWTYPE; v_taken integer := 0; r record;
 begin
   select * into v_pay from public.payments p where p.provider = p_provider and p.provider_payment_id = p_payment_id for update;
   if not found then return 0; end if;

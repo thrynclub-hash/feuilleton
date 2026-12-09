@@ -59,7 +59,7 @@ end $$;
 reset role; set local role service_role;
 select set_config('request.jwt.claim.sub', '', true);
 do $$
-declare v_pr uuid := current_setting('test.project')::uuid; j public.jobs; j2 public.jobs; ok boolean; rest int; credited boolean;
+declare v_pr uuid := current_setting('test.project')::uuid; j public.jobs%ROWTYPE; j2 public.jobs%ROWTYPE; ok boolean; rest int; credited boolean;
 begin
   j := public.enqueue_job('00000000-0000-0000-0000-00000000000a', v_pr, 'produce', '{"tier":"narrado"}', 40, 'clique-1');
   assert (select balance from public.wallets where user_id = '00000000-0000-0000-0000-00000000000a') = 10, 'reserva debitada';
@@ -122,12 +122,12 @@ end $$;
 
 -- cancelar job na fila devolve tudo
 reset role; set local role service_role;
-do $$ declare j public.jobs; begin
+do $$ declare j public.jobs%ROWTYPE; begin
   j := public.enqueue_job('00000000-0000-0000-0000-00000000000a', current_setting('test.project')::uuid, 'render', '{}', 200, 'clique-9');
 end $$;
 reset role; set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
-do $$ declare j public.jobs; begin
+do $$ declare j public.jobs%ROWTYPE; begin
   select * into j from public.jobs where idempotency_key = 'clique-9';
   j := public.cancel_my_job(j.id);
   assert j.status = 'canceled', 'cancelado';
