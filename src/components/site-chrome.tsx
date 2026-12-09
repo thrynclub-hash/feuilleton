@@ -38,6 +38,7 @@ export function SiteFooter() {
         <div className="space-y-2 text-sm">
           <p className="font-semibold text-paper">Legal</p>
           <Link href="/termos" className="block text-paper/60 hover:text-paper">Termos de uso</Link>
+          <Link href="/reembolso" className="block text-paper/60 hover:text-paper">Reembolso e cancelamento</Link>
           <Link href="/privacidade" className="block text-paper/60 hover:text-paper">Privacidade e LGPD</Link>
         </div>
       </div>

@@ -44,12 +44,17 @@ const PLANO_INFO: Record<string, { para: string; itens: string[] }> = {
 
 const FAQ = [
   { q: "Preciso ter chave de API ou conta em IA?", a: "Não. Tudo roda dentro do Feuilleton: roteiro, imagens, voz, trilha, efeitos e vídeo. Você paga a mensalidade e pronto." },
+  { q: "Preciso aparecer, gravar ou saber editar?", a: "Nada disso. Não há câmera, gravação nem editor: você escreve o que quer, revisa o roteiro e recebe o MP4 pronto, legendado e com trilha." },
+  { q: "Quanto tempo leva um vídeo?", a: "O roteiro sai em minutos e você aprova antes de gastar. A produção roda sozinha: em poucos minutos por minuto de vídeo, imagens, voz, legenda, trilha e montagem ficam prontas." },
   { q: "Preciso mandar print do meu produto?", a: "Ajuda muito. Você anexa fotos ou prints do produto, do cardápio ou do perfil, e a IA usa como referência de cor, embalagem e cenário — sem inventar a sua marca." },
   { q: "Qual a diferença entre os acabamentos?", a: "Cartoon é traço expressivo com closes de reação, o mais barato que ainda parece animação. 2D é ilustração pintada ou webcomic, com câmera e luz por ato. 3D tem cara de longa, com diálogos e câmera de cinema." },
   { q: "Posso escolher o estilo e a história?", a: "Sim. Você escolhe o objetivo, o acabamento e conta a história que quiser. A gente entrega as fórmulas e as referências; o roteiro é seu e você edita antes de produzir." },
   { q: "Os vídeos são meus? Posso monetizar?", a: "Sim. O roteiro, as imagens e o vídeo gerados para você são seus para publicar e monetizar. A trilha e os efeitos são originais, gerados por código, sem direitos de terceiros." },
+  { q: "Vídeo feito com IA monetiza?", a: "Pode, e é para isso que os níveis servem: gancho forte nos primeiros segundos, corte no ritmo da trilha e legenda palavra a palavra. O que decide é o assunto e a constância, não a ferramenta." },
+  { q: "Serve pra minha empresa ou pra vender meu produto?", a: "É um dos caminhos do painel. Você escolhe “Divulgar meu produto”, manda os prints e recebe um anúncio de 60 s em 9:16 que não parece anúncio, com a sua embalagem e o seu cenário reais." },
+  { q: "Quais IAs vocês usam?", a: "Roteiro e imagens com modelos de última geração, voz em português do Brasil e clipes de IA nos níveis Destaques e Filme. Nos níveis Narrado e Narrado Vivo o movimento é feito por código: mais barato, com a mesma montagem." },
   { q: "E se o vídeo não ficar bom?", a: "Você aprova o roteiro antes de gastar com produção. Se a produção der erro, o sistema tenta de novo e devolve o que não foi usado." },
-  { q: "Posso pagar com Pix?", a: "Sim. A mensalidade é no cartão e há pacote avulso no Pix para quem quer testar sem assinar." },
+  { q: "Posso pagar com Pix?", a: "Sim. Pix para testar sem assinar e cartão para a mensalidade, pelo Mercado Pago. Você cancela quando quiser — o prazo e a forma de pedir reembolso estão em Reembolso e cancelamento." },
 ];
 
 export default function Home() {
@@ -72,13 +77,14 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(58,42,92,.55),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(255,91,58,.18),transparent_50%)]" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 md:grid-cols-2 md:pt-20">
             <div className="space-y-6">
-              <Badge tone="gold">Sem chave de API · sem instalar nada · sem edição</Badge>
+              <Badge tone="gold">Sem gravar · sem editar · sem aparecer · sem chave de API</Badge>
               <h1 className="font-serif text-4xl font-bold italic leading-[1.05] tracking-tight sm:text-6xl">
-                Sua história ou seu produto, <span className="text-coral">no estilo que você escolher.</span>
+                Um vídeo pronto pra postar. <span className="text-coral">Sem gravar, sem editar, sem aparecer.</span>
               </h1>
               <p className="max-w-xl text-lg text-paper/75">
                 Conta a ideia, manda print do produto e escolhe o acabamento: cartoon, 2D ou 3D. O Feuilleton escreve,
                 desenha, narra, legenda e monta o vídeo — novelinha para monetizar ou anúncio que não parece anúncio.
+                Você só revisa e posta.
               </p>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href="/entrar?modo=cadastro" className="px-6 py-3 text-base">Criar meu primeiro vídeo</ButtonLink>
@@ -121,6 +127,30 @@ export default function Home() {
                 <p className="mt-2 text-sm text-paper/65">{s.d}</p>
               </Card>
             ))}
+          </div>
+        </section>
+
+        {/* MESMO QUE */}
+        <section id="mesmo" className="border-y border-white/5 bg-ink-2/60">
+          <div className="mx-auto max-w-6xl px-5 py-16">
+            <h2 className="font-serif text-3xl font-bold italic sm:text-4xl">
+              Sem aparecer. Sem gravar. Sem editar. <span className="text-coral">Você só escolhe o assunto.</span>
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                "Mesmo começando do zero, sem saber editar nada.",
+                "Mesmo que você nunca tenha gravado um vídeo na vida.",
+                "Mesmo que só tenha meia hora por dia.",
+                "Mesmo que nunca tenha escrito um roteiro — a IA escreve e você revisa.",
+                "Mesmo que o objetivo seja vender um produto, não montar canal.",
+                "Mesmo que você nunca tenha usado uma IA.",
+              ].map((m) => (
+                <li key={m} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-ink/50 p-4 text-sm text-paper/75">
+                  <span aria-hidden className="mt-px text-coral">✓</span>
+                  <span>{m}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
